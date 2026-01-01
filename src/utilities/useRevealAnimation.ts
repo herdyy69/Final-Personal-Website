@@ -41,139 +41,153 @@ export function useRevealAnimation(options: RevealAnimationOptions = {}) {
   useEffect(() => {
     if (!isMounted) return
 
-    const {
-      trigger = 'body',
-      start = 'top 80%',
-      delay = 0.3,
-      imageDuration = 1.4,
-      textDuration = 1,
-      textStagger = 0.1,
-      textType = 'lines',
-      onComplete,
-    } = options
+    // Small delay to ensure DOM is ready
+    const timeoutId = setTimeout(() => {
+      const {
+        trigger = 'body',
+        start = 'top 80%',
+        delay = 0.3,
+        imageDuration = 1.4,
+        textDuration = 1,
+        textStagger = 0.1,
+        textType = 'lines',
+        onComplete,
+      } = options
 
-    let triggerElement: Element | null = null
-    if (typeof trigger === 'string') {
-      triggerElement = document.querySelector(trigger)
-    } else if (trigger && 'current' in trigger) {
-      triggerElement = trigger.current
-    } else {
-      triggerElement = trigger as Element
-    }
-    if (!triggerElement) return
-
-    // Find all elements with data-reveal attributes within trigger element
-    const imageElements = triggerElement.querySelectorAll<HTMLElement>('[data-reveal-image]')
-    const textElements = triggerElement.querySelectorAll<HTMLElement>('[data-reveal-text]')
-
-    if (imageElements.length === 0 && textElements.length === 0) return
-
-    // Reset images dengan clip-path polygon dari bawah
-    imageElements.forEach((wrapper) => {
-      const image = wrapper.querySelector('img')
-      if (image) {
-        gsap.set(image, {
-          clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
-        })
+      let triggerElement: Element | null = null
+      if (typeof trigger === 'string') {
+        triggerElement = document.querySelector(trigger)
+      } else if (trigger && 'current' in trigger) {
+        triggerElement = trigger.current
+      } else {
+        triggerElement = trigger as Element
       }
-    })
+      if (!triggerElement) return
 
-    // Split semua text
-    const allTextElements: Element[] = []
-    textElements.forEach((element) => {
-      const split = new SplitText(element, { type: textType })
-      const textElements = textType === 'words' ? split.words : split.lines
+      // Find all elements with data-reveal attributes within trigger element
+      const imageElements = triggerElement.querySelectorAll<HTMLElement>('[data-reveal-image]')
+      const textElements = triggerElement.querySelectorAll<HTMLElement>('[data-reveal-text]')
 
-      if (textElements && textElements.length > 0) {
-        splitInstancesRef.current.push({
-          element,
-          split,
-        })
-        allTextElements.push(...textElements)
-      }
-    })
+      if (imageElements.length === 0 && textElements.length === 0) return
 
-    // Set initial state untuk semua text
-    if (allTextElements.length > 0) {
-      gsap.set(allTextElements, {
-        opacity: 0,
-        y: 30,
+      // Reset images dengan clip-path polygon dari bawah
+      imageElements.forEach((wrapper) => {
+        const image = wrapper.querySelector('img')
+        if (image) {
+          gsap.set(image, {
+            clipPath: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)',
+          })
+        }
       })
-    }
 
-    // Collect all images
-    const allImages: HTMLImageElement[] = []
-    imageElements.forEach((wrapper) => {
-      const image = wrapper.querySelector('img')
-      if (image) {
-        allImages.push(image)
+      // Split semua text
+      const allTextElements: Element[] = []
+      textElements.forEach((element) => {
+        // Check if element is valid and has content
+        if (!element || !element.parentNode || !element.textContent?.trim()) return
+
+        try {
+          const split = new SplitText(element, { type: textType })
+          const textParts = textType === 'words' ? split.words : split.lines
+
+          if (textParts && textParts.length > 0) {
+            splitInstancesRef.current.push({
+              element,
+              split,
+            })
+            allTextElements.push(...textParts)
+          }
+        } catch (error) {
+          console.warn('SplitText failed for element:', element, error)
+        }
+      })
+
+      // Set initial state untuk semua text
+      if (allTextElements.length > 0) {
+        gsap.set(allTextElements, {
+          opacity: 0,
+          y: 30,
+        })
       }
-    })
 
-    // Timeline animation dengan ScrollTrigger
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: triggerElement,
-        start,
-        toggleActions: 'play none none none',
-        once: true,
-        onEnter: () => {
-          if (onComplete) onComplete()
+      // Collect all images
+      const allImages: HTMLImageElement[] = []
+      imageElements.forEach((wrapper) => {
+        const image = wrapper.querySelector('img')
+        if (image) {
+          allImages.push(image)
+        }
+      })
+
+      // Timeline animation dengan ScrollTrigger
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: triggerElement,
+          start,
+          toggleActions: 'play none none none',
+          once: true,
+          onEnter: () => {
+            if (onComplete) onComplete()
+          },
         },
-      },
-      defaults: { ease: 'power3.out' },
-      paused: true,
-    })
+        defaults: { ease: 'power3.out' },
+        paused: true,
+      })
 
-    // Animate images reveal up dengan polygon
-    if (allImages.length > 0) {
-      tl.to(
-        allImages,
-        {
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-          duration: imageDuration,
-        },
-        delay,
-      )
-    }
+      // Animate images reveal up dengan polygon
+      if (allImages.length > 0) {
+        tl.to(
+          allImages,
+          {
+            clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+            duration: imageDuration,
+          },
+          delay,
+        )
+      }
 
-    // Animate text dengan stagger
-    if (allTextElements.length > 0) {
-      tl.to(
-        allTextElements,
-        {
-          opacity: 1,
-          y: 0,
-          duration: textDuration,
-          stagger: textStagger,
-        },
-        allImages.length > 0 ? `-=${0.8 - delay}` : delay,
-      )
-    }
+      // Animate text dengan stagger
+      if (allTextElements.length > 0) {
+        tl.to(
+          allTextElements,
+          {
+            opacity: 1,
+            y: 0,
+            duration: textDuration,
+            stagger: textStagger,
+          },
+          allImages.length > 0 ? `-=${0.8 - delay}` : delay,
+        )
+      }
 
-    // Store scroll trigger for cleanup
-    const triggers = ScrollTrigger.getAll()
-    scrollTriggerRef.current = triggers[triggers.length - 1] || null
+      // Store scroll trigger for cleanup
+      const triggers = ScrollTrigger.getAll()
+      scrollTriggerRef.current = triggers[triggers.length - 1] || null
 
-    // Refresh ScrollTrigger untuk memastikan posisi benar
-    ScrollTrigger.refresh()
+      // Refresh ScrollTrigger untuk memastikan posisi benar
+      ScrollTrigger.refresh()
+    }, 100)
 
     return () => {
+      clearTimeout(timeoutId)
+
       // Cleanup ScrollTrigger
       if (scrollTriggerRef.current) {
-        scrollTriggerRef.current.kill()
-      } else {
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.vars.trigger === triggerElement) {
-            trigger.kill()
-          }
-        })
+        try {
+          scrollTriggerRef.current.kill()
+        } catch (error) {
+          console.warn('Failed to kill ScrollTrigger:', error)
+        }
       }
 
       // Revert all split instances
       splitInstancesRef.current.forEach(({ split }) => {
         if (split && split.revert) {
-          split.revert()
+          try {
+            split.revert()
+          } catch (error) {
+            console.warn('Failed to revert SplitText:', error)
+          }
         }
       })
       splitInstancesRef.current = []
@@ -242,11 +256,18 @@ export function animateReveal(
   // Split text
   const allTextParts: Element[] = []
   textElements.forEach((element) => {
-    const split = new SplitText(element, { type: textType })
-    const parts = textType === 'words' ? split.words : split.lines
-    if (parts && parts.length > 0) {
-      splitInstances.push({ element, split })
-      allTextParts.push(...parts)
+    // Check if element is valid and has content
+    if (!element || !element.parentNode || !element.textContent?.trim()) return
+
+    try {
+      const split = new SplitText(element, { type: textType })
+      const parts = textType === 'words' ? split.words : split.lines
+      if (parts && parts.length > 0) {
+        splitInstances.push({ element, split })
+        allTextParts.push(...parts)
+      }
+    } catch (error) {
+      console.warn('SplitText failed for element:', element, error)
     }
   })
 

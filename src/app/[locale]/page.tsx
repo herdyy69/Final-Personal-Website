@@ -2,7 +2,7 @@ import React from 'react'
 import {
   OverviewHero,
   StatsStrip,
-  TechArsenal,
+  TechStack,
   Methodology,
   FeaturedBuilds,
   TerminalBlock,
@@ -15,7 +15,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
     <main>
       <OverviewHero />
       <StatsStrip />
-      <TechArsenal />
+      <TechStack />
       <Methodology />
       <FeaturedBuilds />
       <TerminalBlock />

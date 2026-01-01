@@ -1,7 +1,7 @@
 @use '@/styles/functions' as *;
 @use '@/styles/colors' as colors;
 
-.techArsenal {
+.techStack {
   width: 100%;
   background-color: colors.$white;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
@@ -90,3 +90,4 @@
     margin: 0 px(8);
   }
 }
+

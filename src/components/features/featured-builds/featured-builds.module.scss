@@ -33,6 +33,12 @@
   }
 }
 
+.sectionHeader {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
 .sectionTitle {
   @include sans-display-48();
   color: colors.$black;
@@ -45,6 +51,57 @@
 
   @include phone {
     @include sans-display-28();
+  }
+}
+
+.hangingBadge {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  transform: translateY(px(12));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 1;
+  pointer-events: none;
+
+  @include tablet {
+    transform: translateY(px(10));
+  }
+
+  @include phone {
+    transform: translateY(px(8));
+  }
+}
+
+.badgeString {
+  width: 1px;
+  height: px(16);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    transparent 100%
+  );
+  margin-bottom: px(2);
+  margin-left: px(2);
+}
+
+.badgeText {
+  @include mono-9();
+  color: colors.$black;
+  background-color: colors.$white;
+  padding: px(4) px(8);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: px(2);
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 px(2) px(8) rgba(0, 0, 0, 0.1);
+
+  @include phone {
+    padding: px(3) px(6);
   }
 }
 
@@ -63,90 +120,81 @@
   }
 }
 
-.buildCard {
+.placeholderCard {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background-color: colors.$white;
+  align-items: center;
+  justify-content: center;
+  padding: px(60) px(40);
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+  background-color: rgba(0, 0, 0, 0.01);
+  min-height: px(400);
   transition: all var(--transition-normal);
-  text-decoration: none;
-  overflow: hidden;
+
+  @include tablet {
+    padding: px(50) px(32);
+    min-height: px(350);
+  }
+
+  @include phone {
+    padding: px(40) px(24);
+    min-height: px(300);
+  }
 
   &:hover {
-    border-color: colors.$black;
-
-    .buildImage {
-      transform: scale(1.05);
-    }
+    border-color: rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.02);
   }
 }
 
-.imageWrapper {
+.placeholderVisual {
   width: 100%;
-  height: px(400);
-  overflow: hidden;
-  position: relative;
+  max-width: px(200);
+  height: px(200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: px(24);
 
   @include tablet {
-    height: px(300);
+    max-width: px(160);
+    height: px(160);
+    margin-bottom: px(20);
   }
 
   @include phone {
-    height: px(250);
+    max-width: px(120);
+    height: px(120);
+    margin-bottom: px(16);
   }
 }
 
-.buildImage {
+.placeholderSvg {
   width: 100%;
-  height: 120%;
-  transition: transform var(--transition-slow);
-  will-change: transform;
+  height: 100%;
+  color: colors.$charcoal;
+  opacity: 0.4;
 }
 
-.parallaxImage {
-  will-change: transform;
-}
-
-.buildContent {
-  padding: px(32);
+.placeholderText {
   display: flex;
   flex-direction: column;
-  gap: px(16);
+  align-items: center;
+  gap: px(8);
+}
+
+.placeholderLabel {
+  @include mono-14();
+  color: colors.$charcoal;
+  opacity: 0.5;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 
   @include tablet {
-    padding: px(24);
-    gap: px(12);
+    @include mono-12();
   }
 
   @include phone {
-    padding: px(20);
-    gap: px(10);
+    @include mono-11();
   }
-}
-
-.buildTitle {
-  @include sans-headline-24();
-  color: colors.$black;
-  font-weight: 600;
-}
-
-.buildDescription {
-  @include sans-body-16();
-  color: colors.$charcoal;
-  line-height: 1.6;
-}
-
-.buildTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: px(8);
-  margin-top: px(8);
-}
-
-.tag {
-  @include mono-12();
-  color: colors.$charcoal;
-  padding: px(4) px(8);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background-color: rgba(0, 0, 0, 0.02);
 }

@@ -88,25 +88,30 @@
   }
 }
 
-.fileTree {
+.architectureDiagram {
   width: 100%;
-  max-width: px(300);
+  max-width: px(480);
   height: auto;
   color: colors.$black;
-  opacity: 0.15;
+  opacity: 0.2;
 
   @include tablet {
-    max-width: px(250);
+    max-width: px(400);
   }
 
   @include phone {
-    max-width: px(200);
+    max-width: px(320);
   }
 }
 
-.treePath {
+.connectionLine {
   fill: none;
   stroke: currentColor;
   stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+}
+
+.node {
   vector-effect: non-scaling-stroke;
 }

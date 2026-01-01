@@ -59,30 +59,59 @@
 
   @include phone {
     position: fixed;
-    top: px(73);
+    top: 0;
     left: 0;
     right: 0;
+    bottom: 0;
+    height: 100vh;
+    width: 100%;
     background-color: colors.$white;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     flex-direction: column;
     align-items: stretch;
-    padding: px(24);
-    gap: px(16);
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition:
-      max-height 0.3s ease,
-      opacity 0.3s ease,
-      padding 0.3s ease;
-    z-index: 99;
+    justify-content: flex-start;
+    padding: px(80) px(24) px(24);
+    gap: px(32);
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 98;
     order: initial;
-    width: 100%;
+    overflow-y: auto;
+    @include subtle-grid-background(30px, rgba(0, 0, 0, 0.015));
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: px(24);
+      right: px(24);
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.1) 20%,
+        rgba(0, 0, 0, 0.1) 80%,
+        transparent 100%
+      );
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: px(60);
+      left: px(24);
+      width: 1px;
+      bottom: px(100);
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.08) 10%,
+        rgba(0, 0, 0, 0.08) 90%,
+        transparent 100%
+      );
+    }
 
     &.navOpen {
-      max-height: px(400);
-      opacity: 1;
-      padding: px(24);
+      transform: translateX(0);
     }
   }
 }
@@ -95,6 +124,9 @@
   position: relative;
   white-space: nowrap;
   transition: opacity var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: px(8);
 
   &::after {
     content: '';
@@ -107,7 +139,7 @@
     transition: width var(--transition-fast);
   }
 
-  &:hover {
+  &:hover:not(.navLinkDisabled) {
     opacity: 0.7;
 
     &::after {
@@ -115,15 +147,61 @@
     }
   }
 
+  &.navActive {
+    opacity: 1;
+    font-weight: 600;
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  &.navLinkDisabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+
+    &::after {
+      display: none;
+    }
+  }
+
   @include phone {
-    padding: px(12) 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: px(24) 0 px(24) px(40);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: px(18);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: px(16);
+    position: relative;
+    transition: all 0.3s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: px(24);
+      background-color: rgba(0, 0, 0, 0.2);
+      transition: height 0.3s ease;
+    }
+
+    &:hover {
+      padding-left: px(48);
+
+      &::before {
+        height: px(32);
+      }
+    }
 
     &::after {
       display: none;
     }
 
-    &:last-child {
+    &:last-of-type {
       border-bottom: none;
     }
   }
@@ -201,51 +279,177 @@
 .hamburger {
   display: none;
   flex-direction: column;
-  gap: px(4);
+  justify-content: center;
+  align-items: center;
+  gap: px(5);
   background: none;
   border: none;
   cursor: pointer;
   padding: px(8);
   margin-left: px(8);
   z-index: 101;
+  position: relative;
+  width: px(32);
+  height: px(32);
 
   @include phone {
     display: flex;
+    z-index: 100;
   }
 
   span {
     width: px(20);
     height: 1px;
     background-color: colors.$black;
-    transition: all var(--transition-fast);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: block;
+    position: absolute;
+    left: px(6);
 
     &:nth-child(1) {
-      transform-origin: top left;
+      top: px(12);
+      transform-origin: center;
     }
 
     &:nth-child(2) {
-      opacity: 1;
+      top: px(15.5);
+      transform-origin: center;
     }
 
     &:nth-child(3) {
-      transform-origin: bottom left;
+      top: px(19);
+      transform-origin: center;
     }
   }
 
   &[aria-expanded='true'] {
     span {
       &:nth-child(1) {
-        transform: rotate(45deg) translate(px(2), px(-2));
+        top: px(15);
+        transform: rotate(45deg);
       }
 
       &:nth-child(2) {
         opacity: 0;
+        transform: scaleX(0);
       }
 
       &:nth-child(3) {
-        transform: rotate(-45deg) translate(px(2), px(2));
+        top: px(15);
+        transform: rotate(-45deg);
       }
+    }
+  }
+}
+
+.navNumber {
+  @include mono-12();
+  color: rgba(0, 0, 0, 0.3);
+  font-weight: 600;
+  min-width: px(32);
+  display: none;
+
+  @include phone {
+    display: inline-block;
+  }
+}
+
+.navLabel {
+  @include phone {
+    display: inline-block;
+  }
+}
+
+.navLinkWithBadge {
+  position: relative;
+}
+
+.hangingBadge {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(px(8));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+
+  @include phone {
+    top: 60%;
+    left: px(40);
+    transform: translateX(0) translateY(px(8));
+  }
+}
+
+.badgeString {
+  width: 1px;
+  height: px(16);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.15) 50%,
+    transparent 100%
+  );
+  margin-bottom: px(2);
+}
+
+.badgeText {
+  @include mono-9();
+  color: colors.$black;
+  background-color: colors.$white;
+  padding: px(4) px(8);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: px(2);
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 px(2) px(8) rgba(0, 0, 0, 0.1);
+}
+
+.mobileMenuFooter {
+  display: none;
+
+  @include phone {
+    display: flex;
+    flex-direction: column;
+    gap: px(24);
+    margin-top: auto;
+    padding-top: px(40);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.mobileStatus {
+  display: none;
+
+  @include phone {
+    display: flex;
+    align-items: center;
+    gap: px(12);
+  }
+}
+
+.mobileCollaborationButton {
+  display: none;
+
+  @include phone {
+    display: inline-flex;
+    @include mono-14();
+    color: colors.$black;
+    padding: px(16) px(24);
+    border: 1px solid colors.$black;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all var(--transition-fast);
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: colors.$black;
+      color: colors.$white;
     }
   }
 }

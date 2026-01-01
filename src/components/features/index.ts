@@ -1,6 +1,6 @@
 export { OverviewHero } from './overview-hero'
 export { StatsStrip } from './stats-strip'
-export { TechArsenal } from './tech-arsenal'
+export { TechStack } from './tech-stack'
 export { Methodology } from './methodology'
 export { FeaturedBuilds } from './featured-builds'
 export { TerminalBlock } from './terminal-block'

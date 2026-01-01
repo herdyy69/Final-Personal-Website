@@ -30,7 +30,7 @@ const DEFAULT_CATEGORIES: TechCategory[] = [
 ]
 
 export const ProfileTechStack = ({
-  title = 'TECHNICAL ARSENAL_',
+  title = 'TECHNICAL STACK_',
   categories = DEFAULT_CATEGORIES,
 }: ProfileTechStackProps) => {
   const sectionRef = useRef<HTMLElement>(null)

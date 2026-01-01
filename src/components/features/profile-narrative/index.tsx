@@ -22,24 +22,24 @@ const DEFAULT_TIMELINE: TimelineEntry[] = [
     year: '2018',
     title: 'The Spark',
     description:
-      'Joined Facebook hacker groups, sparked by curiosity in cybersecurity. First exposure to the underground tech community.',
+      'My journey began in 2018, driven by a raw curiosity for the digital underground. I immersed myself in various communities focused on cybersecurity and network logic—a phase that taught me how systems work by understanding how they break.',
   },
   {
     year: '2019',
     title: 'The Foundation',
     description:
-      'Entered vocational school (RPL - Software Engineering) and learned fundamental programming concepts. Built first projects.',
+      'In 2020, I channeled that passion into formal education by majoring in Software Engineering. This marked my transition from experimentation to discipline, where I mastered programming fundamentals and navigated the vast landscape of modern frameworks.',
   },
   {
     year: '2022-Now',
     title: 'The Dedication',
     description:
-      '3+ years of loyalty at one company. Handled complex projects involving AI integrations and enterprise dashboards. Matured as a developer with a focus on craftsmanship.',
+      'Since 2023, I have evolved into a professional role. My focus has shifted from simply writing code to engineering structured, scalable systems. As a developer and occasional Project Manager, I now balance technical execution with team leadership, while retaining a constant hunger to explore emerging technologies.',
   },
 ]
 
 export const ProfileNarrative = ({
-  imageUrl = '/placeholder-profile.jpg',
+  imageUrl = '/images/Herdyansah.png',
   imageAlt = 'Professional portrait',
   timeline = DEFAULT_TIMELINE,
 }: ProfileNarrativeProps) => {

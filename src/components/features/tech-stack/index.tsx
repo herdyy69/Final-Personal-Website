@@ -1,9 +1,9 @@
 'use client'
 
 import { useRef, useEffect } from 'react'
-import styles from './tech-arsenal.module.scss'
+import styles from './tech-stack.module.scss'
 
-type TechArsenalProps = {
+type TechStackProps = {
   items?: string[]
 }
 
@@ -22,14 +22,14 @@ const DEFAULT_TECH_ITEMS = [
   'MongoDB',
 ]
 
-export const TechArsenal = ({ items = DEFAULT_TECH_ITEMS }: TechArsenalProps) => {
+export const TechStack = ({ items = DEFAULT_TECH_ITEMS }: TechStackProps) => {
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Duplicate items for seamless loop
   const duplicatedItems = [...items, ...items]
 
   return (
-    <section className={styles.techArsenal}>
+    <section className={styles.techStack}>
       <div className={styles.marqueeContainer}>
         <div ref={containerRef} className={styles.marquee}>
           <div className={styles.marqueeContent}>
@@ -53,3 +53,4 @@ export const TechArsenal = ({ items = DEFAULT_TECH_ITEMS }: TechArsenalProps) =>
     </section>
   )
 }
+

@@ -18,9 +18,9 @@ type CollaborationStatusProps = {
 }
 
 const DEFAULT_CHANNELS: DirectChannel[] = [
-  { platform: 'email', value: 'hello@herdy.dev', href: 'mailto:hello@herdy.dev' },
-  { platform: 'linkedin', value: '/in/herdyansah', href: 'https://linkedin.com/in/herdyansah' },
-  { platform: 'github', value: '/herdybuilds', href: 'https://github.com/herdybuilds' },
+  { platform: 'email', value: 'herdyansah203@gmail.com', href: 'mailto:herdyansah203@gmail.com' },
+  { platform: 'linkedin', value: '/in/herdyy69', href: 'https://linkedin.com/in/herdyy69' },
+  { platform: 'github', value: '@herdyy69', href: 'https://github.com/herdyy69' },
 ]
 
 export const CollaborationStatus = ({
