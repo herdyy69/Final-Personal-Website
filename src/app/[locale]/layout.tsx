@@ -3,6 +3,7 @@ import React from 'react'
 import { GoogleAnalytics } from '@next/third-parties/google'
 
 import { LanguageProvider } from '@/components/providers/Language'
+import { SmoothScrollProvider } from '@/components/providers/SmoothScroll'
 import { Header, Footer } from '@/components/layouts'
 import { createMetadata } from '@/utilities/generateMetadata'
 
@@ -38,11 +39,13 @@ export default async function RootLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body suppressHydrationWarning>
-        <LanguageProvider initialLocale={locale}>
-          <Header />
-          {children}
-          <Footer />
-        </LanguageProvider>
+        <SmoothScrollProvider>
+          <LanguageProvider initialLocale={locale}>
+            <Header />
+            {children}
+            <Footer />
+          </LanguageProvider>
+        </SmoothScrollProvider>
         {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>

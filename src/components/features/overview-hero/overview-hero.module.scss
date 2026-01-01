@@ -79,8 +79,10 @@
 }
 
 .subtitleWrapper {
-  display: block;
+  display: flex;
+  align-items: center;
   position: relative;
+  height: px(60);
 }
 
 .subtitle {
