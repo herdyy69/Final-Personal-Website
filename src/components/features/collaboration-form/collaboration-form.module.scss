@@ -1,0 +1,211 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+@use '@/styles/fonts' as fonts;
+
+.collaborationForm {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(60) 0;
+
+  @include tablet {
+    padding: px(48) 0;
+  }
+
+  @include phone {
+    padding: px(40) 0;
+  }
+}
+
+.formContainer {
+  @include container-large();
+  max-width: px(900);
+
+  @include tablet {
+    max-width: 100%;
+  }
+
+  @include phone {
+    max-width: 100%;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: px(32);
+
+  @include tablet {
+    gap: px(28);
+  }
+
+  @include phone {
+    gap: px(24);
+  }
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: px(12);
+
+  @include phone {
+    gap: px(10);
+  }
+}
+
+.fieldLabel {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  letter-spacing: 0.02em;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.terminalInput {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  background: none;
+  border: none;
+  border-bottom: 1px solid colors.$black;
+  padding: px(12) 0;
+  outline: none;
+  letter-spacing: 0.02em;
+  transition: border-color var(--transition-fast);
+
+  &::placeholder {
+    color: colors.$charcoal;
+    opacity: 0.3;
+  }
+
+  &:focus {
+    border-bottom-color: colors.$charcoal;
+  }
+
+  @include tablet {
+    @include mono-12();
+    padding: px(10) 0;
+  }
+
+  @include phone {
+    @include mono-11();
+    padding: px(8) 0;
+  }
+}
+
+.terminalTextarea {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  background: none;
+  border: 1px solid colors.$black;
+  padding: px(16);
+  outline: none;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: px(150);
+  transition: border-color var(--transition-fast);
+
+  &::placeholder {
+    color: colors.$charcoal;
+    opacity: 0.3;
+  }
+
+  &:focus {
+    border-color: colors.$charcoal;
+  }
+
+  @include tablet {
+    @include mono-12();
+    padding: px(14);
+    min-height: px(120);
+  }
+
+  @include phone {
+    @include mono-11();
+    padding: px(12);
+    min-height: px(100);
+  }
+}
+
+.projectTypeOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: px(12);
+
+  @include phone {
+    gap: px(8);
+  }
+}
+
+.typeToggle {
+  @include mono-12();
+  color: colors.$charcoal;
+  font-family: fonts.$mono;
+  background: none;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  padding: px(8) px(16);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    border-color: colors.$black;
+    color: colors.$black;
+  }
+
+  &.typeActive {
+    background-color: colors.$black;
+    color: colors.$white;
+    border-color: colors.$black;
+  }
+
+  @include tablet {
+    @include mono-11();
+    padding: px(6) px(12);
+  }
+
+  @include phone {
+    @include mono-10();
+    padding: px(6) px(10);
+  }
+}
+
+.submitButton {
+  @include mono-16();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  background: none;
+  border: 1px solid colors.$black;
+  padding: px(16) px(32);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+  align-self: flex-start;
+  margin-top: px(8);
+
+  &:hover {
+    background-color: colors.$black;
+    color: colors.$white;
+  }
+
+  @include tablet {
+    @include mono-14();
+    padding: px(14) px(28);
+  }
+
+  @include phone {
+    @include mono-12();
+    padding: px(12) px(24);
+    width: 100%;
+  }
+}

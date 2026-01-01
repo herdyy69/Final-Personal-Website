@@ -1,0 +1,103 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+@use '@/styles/fonts' as fonts;
+
+.buildsPagination {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(60) 0 px(100);
+  padding-top: px(0);
+
+  @include tablet {
+    padding: px(48) 0 px(80);
+    padding-top: px(0);
+  }
+
+  @include phone {
+    padding: px(40) 0 px(60);
+    padding-top: px(0);
+  }
+}
+
+.paginationContainer {
+  @include container-large();
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loadMoreButton {
+  @include mono-14();
+  color: colors.$black;
+  background: none;
+  border: 1px solid colors.$black;
+  padding: px(12) px(24);
+  cursor: pointer;
+  font-family: fonts.$mono;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+
+  &:hover:not(:disabled) {
+    background-color: colors.$black;
+    color: colors.$white;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @include tablet {
+    @include mono-12();
+    padding: px(10) px(20);
+  }
+
+  @include phone {
+    @include mono-11();
+    padding: px(8) px(16);
+  }
+}
+
+.pageInfo {
+  display: flex;
+  align-items: center;
+  gap: px(12);
+  flex-wrap: wrap;
+
+  @include phone {
+    flex-direction: column;
+    gap: px(8);
+    text-align: center;
+  }
+}
+
+.prompt {
+  @include mono-14();
+  color: colors.$charcoal;
+  font-family: fonts.$mono;
+  letter-spacing: 0.02em;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.pageNumber {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  letter-spacing: 0.02em;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}

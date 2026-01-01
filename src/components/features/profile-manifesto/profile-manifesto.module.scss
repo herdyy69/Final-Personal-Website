@@ -1,0 +1,81 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.profileManifesto {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(100) 0;
+  position: relative;
+
+  @include tablet {
+    padding: px(80) 0;
+  }
+
+  @include phone {
+    padding: px(60) 0;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.08);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+}
+
+.manifestoContainer {
+  @include container-large();
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: px(900);
+  margin: 0 auto;
+  padding: 0;
+
+  @include tablet {
+    justify-content: center;
+    padding: 0 px(40);
+  }
+
+  @include phone {
+    justify-content: center;
+    padding: 0 px(24);
+  }
+}
+
+.quote {
+  @include sans-display-36();
+  color: colors.$black;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  margin: 0;
+  font-style: normal;
+  max-width: px(700);
+  text-align: center;
+
+  @include tablet {
+    @include sans-display-28();
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @include phone {
+    @include sans-display-24();
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+  }
+}

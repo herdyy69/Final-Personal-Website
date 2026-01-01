@@ -1,0 +1,153 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+@use '@/styles/fonts' as fonts;
+
+.terminalBlock {
+  width: 100%;
+  background-color: #111111;
+  padding: px(120) 0;
+  margin: px(120) 0 0;
+
+  @include tablet {
+    padding: px(80) 0;
+    margin: px(80) 0 0;
+  }
+
+  @include phone {
+    padding: px(60) 0;
+    margin: px(60) 0 0;
+  }
+}
+
+.terminalContainer {
+  @include container-large();
+}
+
+.terminalWindow {
+  background-color: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.terminalHeader {
+  display: flex;
+  align-items: center;
+  gap: px(16);
+  padding: px(16) px(20);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 0, 0, 0.3);
+
+  @include phone {
+    padding: px(12) px(16);
+  }
+}
+
+.terminalDots {
+  display: flex;
+  gap: px(6);
+
+  @include phone {
+    gap: px(4);
+  }
+}
+
+.dot {
+  width: px(10);
+  height: px(10);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+
+  &:nth-child(1) {
+    background-color: rgba(255, 95, 86, 0.8);
+  }
+
+  &:nth-child(2) {
+    background-color: rgba(255, 189, 46, 0.8);
+  }
+
+  &:nth-child(3) {
+    background-color: rgba(39, 201, 63, 0.8);
+  }
+
+  @include phone {
+    width: px(8);
+    height: px(8);
+  }
+}
+
+.terminalTitle {
+  @include mono-12();
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+
+  @include phone {
+    @include mono-10();
+  }
+}
+
+.terminalContent {
+  padding: px(32) px(40);
+  min-height: px(200);
+
+  @include tablet {
+    padding: px(24) px(32);
+    min-height: px(180);
+  }
+
+  @include phone {
+    padding: px(20) px(24);
+    min-height: px(150);
+  }
+}
+
+.commandLine {
+  @include mono-14();
+  color: #22c55e;
+  margin-bottom: px(12);
+  display: flex;
+  align-items: baseline;
+  gap: px(4);
+  font-family: fonts.$mono;
+
+  @include tablet {
+    @include mono-12();
+    margin-bottom: px(10);
+  }
+
+  @include phone {
+    @include mono-10();
+    margin-bottom: px(8);
+  }
+}
+
+.prompt {
+  color: #22c55e;
+}
+
+.cursor {
+  @include mono-14();
+  color: colors.$white;
+  animation: blink 1s infinite;
+  font-weight: 600;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-10();
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}

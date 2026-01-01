@@ -1,0 +1,134 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.profileTechStack {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(100) 0;
+
+  @include tablet {
+    padding: px(80) 0;
+  }
+
+  @include phone {
+    padding: px(60) 0;
+  }
+}
+
+.techStackContainer {
+  @include container-large();
+  display: flex;
+  flex-direction: column;
+  gap: px(60);
+
+  @include tablet {
+    gap: px(48);
+  }
+
+  @include phone {
+    gap: px(40);
+  }
+}
+
+.sectionTitle {
+  @include mono-16();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: px(60);
+
+  @include tablet {
+    grid-template-columns: repeat(3, 1fr);
+    gap: px(48);
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+    gap: px(40);
+  }
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  gap: px(24);
+
+  @include tablet {
+    gap: px(20);
+  }
+
+  @include phone {
+    gap: px(18);
+  }
+}
+
+.categoryTitle {
+  @include mono-12();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  padding-bottom: px(12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  @include tablet {
+    @include mono-11();
+    padding-bottom: px(10);
+  }
+
+  @include phone {
+    @include mono-10();
+    padding-bottom: px(8);
+  }
+}
+
+.categoryBracket {
+  display: none;
+}
+
+.techList {
+  display: flex;
+  flex-direction: column;
+  gap: px(8);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-top: px(4);
+
+  @include phone {
+    gap: px(6);
+  }
+}
+
+.techItem {
+  @include mono-14();
+  color: colors.$charcoal;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.techBracket {
+  display: none;
+}

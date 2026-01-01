@@ -1,0 +1,39 @@
+// Transition variables
+$transition-fast: 0.15s;
+$transition-normal: 0.3s;
+$transition-slow: 0.5s;
+
+$ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+$ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+// Main transition values
+$transition-duration: $transition-normal;
+$transition-ease: $ease-in-out;
+$transition-default: $transition-duration $transition-ease;
+$transition-delay: 0.1s;
+
+// Common transition combinations.
+$transition-opacity: opacity $transition-fast $ease-out;
+$transition-transform: transform $transition-normal $ease-out;
+$transition-colors:
+  color $transition-fast $ease-out,
+  background-color $transition-fast $ease-out;
+
+// Reveal Animation Mixins
+// Untuk text reveal (words atau lines)
+@mixin reveal-text-wrapper {
+  overflow: hidden;
+}
+
+@mixin reveal-text-part($type: 'words') {
+  @if $type == 'words' {
+    display: inline-block;
+  }
+  will-change: transform, opacity;
+}
+
+// Untuk image reveal (polygon clip-path)
+@mixin reveal-image {
+  will-change: clip-path;
+}

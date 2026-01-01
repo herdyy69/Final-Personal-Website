@@ -1,0 +1,76 @@
+@use 'sass:map';
+@use 'sass:meta';
+@use './functions' as *;
+@use './animation' as animation;
+@use './colors' as colors;
+@use './fonts' as fonts;
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --vw: 1680;
+  --multiplier: 100vw;
+
+  --base-font-size: 16px;
+
+  --transition-fast: #{animation.$transition-fast};
+  --transition-normal: #{animation.$transition-normal};
+  --transition-slow: #{animation.$transition-slow};
+  --transition-ease: #{animation.$transition-ease};
+  --transition-default: #{animation.$transition-default};
+
+  @each $name, $value in meta.module-variables('colors') {
+    --#{$name}: #{$value};
+  }
+}
+
+@include tablet {
+  :root {
+    --vw: 1024;
+  }
+}
+
+@include phone {
+  :root {
+    --vw: 390;
+  }
+}
+
+body {
+  background-color: colors.$white;
+  color: colors.$black;
+  font-size: var(--base-font-size);
+  font-family: fonts.$inter;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-default);
+}

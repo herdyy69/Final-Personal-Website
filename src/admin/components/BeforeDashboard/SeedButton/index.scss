@@ -1,0 +1,38 @@
+.seedButton {
+  appearance: none;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  color: #000000;
+  font-weight: 600;
+  padding: 0.75rem 2.25rem;
+  box-shadow: 0px 14px 32px rgba(15, 23, 42, 0.12);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    cursor: pointer;
+    transform: translateY(-1px);
+    box-shadow: 0px 18px 36px rgba(15, 23, 42, 0.16);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0px 10px 24px rgba(15, 23, 42, 0.14);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: 0px 8px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  &__status {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    color: var(--theme-elevation-400);
+  }
+}

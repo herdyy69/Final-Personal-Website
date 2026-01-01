@@ -1,0 +1,164 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  background-color: colors.$white;
+  @include grid-background(20px, rgba(0, 0, 0, 0.02));
+  display: flex;
+  align-items: center;
+  padding-top: px(120);
+  padding-bottom: px(120);
+
+  @include tablet {
+    min-height: 60vh;
+    @include grid-background(16px, rgba(0, 0, 0, 0.02));
+    padding-top: px(80);
+    padding-bottom: px(80);
+  }
+
+  @include phone {
+    min-height: 50vh;
+    @include grid-background(12px, rgba(0, 0, 0, 0.02));
+    padding-top: px(60);
+    padding-bottom: px(60);
+  }
+}
+
+.heroContainer {
+  @include container-large();
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: px(120);
+  align-items: center;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: px(60);
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+    gap: px(40);
+    align-items: flex-start;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: px(40);
+
+  @include tablet {
+    gap: px(32);
+  }
+
+  @include phone {
+    gap: px(24);
+  }
+}
+
+.headline {
+  @include sans-display-64();
+  color: colors.$black;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+
+  @include tablet {
+    @include sans-display-36();
+    line-height: 1.15;
+  }
+
+  @include phone {
+    @include sans-display-28();
+    line-height: 1.2;
+  }
+}
+
+.subtitleWrapper {
+  display: block;
+  position: relative;
+}
+
+.subtitle {
+  @include mono-16();
+  color: colors.$charcoal;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  display: block;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}
+
+.description {
+  @include sans-body-18();
+  color: colors.$charcoal;
+  line-height: 1.7;
+  max-width: px(600);
+
+  @include tablet {
+    @include sans-body-16();
+    max-width: 100%;
+  }
+
+  @include phone {
+    @include sans-body-14();
+  }
+}
+
+.heroVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: px(500);
+
+  @include tablet {
+    min-height: px(400);
+  }
+
+  @include phone {
+    min-height: px(300);
+  }
+}
+
+.wireframe {
+  width: 100%;
+  max-width: px(500);
+  height: px(500);
+  position: relative;
+
+  @include tablet {
+    max-width: px(400);
+    height: px(400);
+  }
+
+  @include phone {
+    max-width: px(300);
+    height: px(300);
+  }
+}
+
+.wireframeSvg {
+  width: 100%;
+  height: 100%;
+  color: colors.$black;
+}
+
+.drawPath {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  fill: none;
+}

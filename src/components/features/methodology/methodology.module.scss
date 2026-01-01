@@ -1,0 +1,162 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.methodology {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(120) 0;
+  padding-bottom: px(0);
+
+  @include tablet {
+    padding: px(80) 0;
+    padding-bottom: px(0);
+  }
+
+  @include phone {
+    padding: px(60) 0;
+    padding-bottom: px(0);
+  }
+}
+
+.methodologyContainer {
+  @include container-large();
+  display: flex;
+  flex-direction: column;
+  gap: px(48);
+
+  @include tablet {
+    gap: px(32);
+  }
+
+  @include phone {
+    gap: px(20);
+  }
+}
+
+.sectionTitle {
+  @include sans-display-48();
+  color: colors.$black;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    @include sans-display-36();
+  }
+
+  @include phone {
+    @include sans-display-28();
+  }
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stepColumn {
+  display: flex;
+  position: relative;
+  padding: 0 px(60);
+
+  @include tablet {
+    padding: px(24) 0;
+  }
+
+  @include phone {
+    padding: px(16) 0;
+  }
+
+  @media (min-width: 1101px) {
+    &:not(:first-child) {
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+.columnDivider {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(0, 0, 0, 0.08);
+
+  @include tablet {
+    display: none;
+  }
+
+  @include phone {
+    display: none;
+  }
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: px(24);
+  width: 100%;
+
+  @include tablet {
+    gap: px(20);
+  }
+
+  @include phone {
+    gap: px(16);
+  }
+}
+
+.stepNumber {
+  @include mono-20();
+  color: colors.$charcoal;
+  opacity: 0.4;
+  font-weight: 500;
+
+  @include tablet {
+    @include mono-16();
+  }
+
+  @include phone {
+    @include mono-14();
+  }
+}
+
+.stepTitle {
+  @include mono-16();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}
+
+.stepDescription {
+  @include sans-body-16();
+  color: colors.$charcoal;
+  line-height: 1.7;
+
+  @include tablet {
+    @include sans-body-14();
+  }
+
+  @include phone {
+    @include sans-body-14();
+  }
+}

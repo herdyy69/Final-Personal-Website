@@ -1,0 +1,129 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.projectResult {
+  width: 100%;
+  background-color: colors.$white;
+}
+
+.resultContainer {
+  @include container-large();
+  display: flex;
+  flex-direction: column;
+  gap: px(32);
+  padding: px(80) 0 px(60);
+  padding-bottom: px(0);
+
+  @include tablet {
+    gap: px(28);
+    padding: px(60) 0 px(48);
+    padding-bottom: px(0);
+  }
+
+  @include phone {
+    gap: px(24);
+    padding: px(48) 0 px(40);
+    padding-bottom: px(0);
+  }
+}
+
+.sectionTitle {
+  @include container-large();
+
+  @include mono-16();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}
+
+.finalImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: colors.$charcoal;
+}
+
+.finalImage {
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.footerNav {
+  width: 100%;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding: px(48) 0;
+  background-color: colors.$white;
+
+  @include tablet {
+    padding: px(40) 0;
+  }
+
+  @include phone {
+    padding: px(32) 0;
+  }
+}
+
+.navContainer {
+  @include container-large();
+}
+
+.nextProjectLink {
+  display: flex;
+  align-items: center;
+  gap: px(12);
+  @include mono-16();
+  color: colors.$black;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+  flex-wrap: wrap;
+
+  &:hover {
+    opacity: 0.7;
+
+    .arrow {
+      transform: translateX(px(4));
+    }
+  }
+
+  @include tablet {
+    @include mono-14();
+    gap: px(10);
+  }
+
+  @include phone {
+    @include mono-12();
+    gap: px(8);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.navLabel {
+  color: colors.$charcoal;
+  opacity: 0.7;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.projectName {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.arrow {
+  transition: transform var(--transition-fast);
+  font-size: 1.2em;
+  line-height: 1;
+}

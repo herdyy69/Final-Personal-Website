@@ -1,0 +1,291 @@
+@use 'sass:math';
+@use './fonts' as *;
+@use './colors' as *;
+@use './animation' as *;
+
+// ========================================
+// GRID BACKGROUND MIXINS
+// For code editor / graph paper aesthetic
+// ========================================
+@mixin grid-background($size: 20px, $color: rgba(0, 0, 0, 0.03)) {
+  background-image:
+    linear-gradient($color 1px, transparent 1px),
+    linear-gradient(90deg, $color 1px, transparent 1px);
+  background-size: $size $size;
+  background-position:
+    0 0,
+    0 0;
+}
+
+@mixin subtle-grid-background($size: 40px, $color: rgba(0, 0, 0, 0.02)) {
+  background-image:
+    linear-gradient($color 1px, transparent 1px),
+    linear-gradient(90deg, $color 1px, transparent 1px);
+  background-size: $size $size;
+}
+
+// ========================================
+// MEDIA QUERY MIXINS
+// ========================================
+@mixin phone {
+  @media screen and (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media screen and (max-width: 1100px) and (min-width: 481px) {
+    @content;
+  }
+}
+
+// ========================================
+// UTILITY FUNCTIONS
+// ========================================
+@function px($n) {
+  @return calc(#{$n} / var(--vw) * var(--multiplier));
+}
+
+// ========================================
+// CONTAINER MIXINS
+// ========================================
+// Adds vertical (y) padding if $is_y is true
+@mixin container() {
+  padding-left: px(48);
+  padding-right: px(48);
+
+  @include tablet {
+    padding-left: px(24);
+    padding-right: px(24);
+  }
+
+  @include phone {
+    padding-left: px(12);
+    padding-right: px(12);
+  }
+}
+
+@mixin container-small() {
+  padding-left: px(30);
+  padding-right: px(30);
+
+  @include tablet {
+    padding-left: px(15);
+    padding-right: px(15);
+  }
+
+  @include phone {
+    padding-left: px(7.5);
+    padding-right: px(7.5);
+  }
+}
+
+@mixin container-medium() {
+  padding-left: px(60);
+  padding-right: px(60);
+
+  @include tablet {
+    padding-left: px(30);
+    padding-right: px(30);
+  }
+
+  @include phone {
+    padding-left: px(15);
+    padding-right: px(15);
+  }
+}
+
+@mixin container-large() {
+  padding-left: px(120);
+  padding-right: px(120);
+
+  @include tablet {
+    padding-left: px(60);
+    padding-right: px(60);
+  }
+
+  @include phone {
+    padding-left: px(30);
+    padding-right: px(30);
+  }
+}
+
+@mixin container-xlarge() {
+  padding-left: px(180);
+  padding-right: px(180);
+
+  @include tablet {
+    padding-left: px(90);
+    padding-right: px(90);
+  }
+
+  @include phone {
+    padding-left: px(45);
+    padding-right: px(45);
+  }
+}
+
+// ========================================
+// TYPOGRAPHY MIXINS
+// ========================================
+@mixin font-style($size, $line-height-ratio, $font-family, $font-weight, $letter-spacing: 0%) {
+  font-size: px($size);
+  line-height: $line-height-ratio;
+  font-family: $font-family;
+  font-weight: $font-weight;
+  letter-spacing: $letter-spacing;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @include tablet {
+    font-size: px($size);
+    line-height: $line-height-ratio;
+    letter-spacing: $letter-spacing;
+  }
+
+  @include phone {
+    font-size: px($size);
+    line-height: $line-height-ratio;
+    letter-spacing: $letter-spacing;
+  }
+}
+
+@mixin display-54 {
+  @include font-style(54, 1.074, $manrope, 700, 0%);
+}
+
+@mixin display-48 {
+  @include font-style(48, 1.083, $manrope, 700, 0%);
+}
+
+@mixin display-42 {
+  @include font-style(42, 1.048, $manrope, 700, 0%);
+}
+
+@mixin headline-36 {
+  @include font-style(36, 1.111, $manrope, 600, 0%);
+}
+
+@mixin headline-28 {
+  @include font-style(28, 1.143, $manrope, 600, 0%);
+}
+
+@mixin headline-24 {
+  @include font-style(24, 1.167, $manrope, 600, 0%);
+}
+
+@mixin title-24 {
+  @include font-style(24, 1.25, $manrope, 600, 0%);
+}
+
+@mixin title-20 {
+  @include font-style(20, 1.3, $manrope, 600, 0%);
+}
+
+@mixin title-16 {
+  @include font-style(16, 1.25, $manrope, 600, 0%);
+}
+
+@mixin title-14 {
+  @include font-style(14, 1.286, $manrope, 600, 0%);
+}
+
+@mixin title-12 {
+  @include font-style(12, 1.333, $manrope, 600, 0%);
+}
+
+@mixin title-10 {
+  @include font-style(10, 1.2, $manrope, 600, 0%);
+}
+
+@mixin caption-20 {
+  @include font-style(20, 1.4, $manrope, 400, 0%);
+}
+
+@mixin caption-16 {
+  @include font-style(16, 1.375, $manrope, 400, 0%);
+}
+
+@mixin caption-14 {
+  @include font-style(14, 1.286, $manrope, 400, 0%);
+}
+
+@mixin caption-12 {
+  @include font-style(12, 1.333, $manrope, 400, 0%);
+}
+
+@mixin caption-10 {
+  @include font-style(10, 1.2, $manrope, 400, 0%);
+}
+
+// ========================================
+// MONOSPACE TYPOGRAPHY MIXINS
+// For technical elements: nav, buttons, code snippets
+// ========================================
+@mixin mono-20 {
+  @include font-style(20, 1.4, $mono, 400, 0%);
+}
+
+@mixin mono-16 {
+  @include font-style(16, 1.5, $mono, 400, 0%);
+}
+
+@mixin mono-14 {
+  @include font-style(14, 1.5, $mono, 400, 0%);
+}
+
+@mixin mono-12 {
+  @include font-style(12, 1.5, $mono, 400, 0%);
+}
+
+@mixin mono-10 {
+  @include font-style(10, 1.4, $mono, 400, 0%);
+}
+
+@mixin mono-11 {
+  @include font-style(11, 1.45, $mono, 400, 0%);
+}
+
+@mixin mono-9 {
+  @include font-style(9, 1.4, $mono, 400, 0%);
+}
+
+// ========================================
+// SANS-SERIF TYPOGRAPHY MIXINS (Inter)
+// For headlines and body text
+// ========================================
+@mixin sans-display-64 {
+  @include font-style(64, 1.125, $inter, 600, -0.02em);
+}
+
+@mixin sans-display-48 {
+  @include font-style(48, 1.125, $inter, 600, -0.01em);
+}
+
+@mixin sans-display-36 {
+  @include font-style(36, 1.222, $inter, 600, 0%);
+}
+
+@mixin sans-display-28 {
+  @include font-style(28, 1.286, $inter, 600, 0%);
+}
+
+@mixin sans-display-24 {
+  @include font-style(24, 1.25, $inter, 600, 0%);
+}
+
+@mixin sans-headline-24 {
+  @include font-style(24, 1.333, $inter, 500, 0%);
+}
+
+@mixin sans-body-18 {
+  @include font-style(18, 1.556, $inter, 400, 0%);
+}
+
+@mixin sans-body-16 {
+  @include font-style(16, 1.5, $inter, 400, 0%);
+}
+
+@mixin sans-body-14 {
+  @include font-style(14, 1.5, $inter, 400, 0%);
+}

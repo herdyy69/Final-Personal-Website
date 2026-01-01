@@ -1,0 +1,875 @@
+---
+alwaysApply: true
+---
+
+# Cursor IDE Rules for Japan Foundation Project
+
+## Project Overview
+
+- Next.js 15 with TypeScript
+- React 19
+- SCSS modules for styling
+- GSAP for animations
+- Swiper.js for carousels
+- Payload CMS integration
+
+## Code Style & Patterns
+
+### General Rules
+
+- Always analyze and think carefully before starting any task
+- Provide brief explanations, avoid lengthy explanations unless requested
+- Don't create .md files unless explicitly requested
+- Don't add excessive documentation files (.md/.mdc) unless asked
+- Use TypeScript strictly - no `any` types unless absolutely necessary
+- Prefer functional components with hooks
+
+### File Structure
+
+- Components: `src/components/`
+- Styles: `src/styles/` (SCSS mixins and utilities)
+- Features: `src/components/features/` (page sections)
+- Layouts: `src/components/layouts/` (header, footer, etc.)
+- Utilities: `src/utilities/` (reusable hooks and functions)
+
+### Styling Guidelines
+
+#### SCSS Modules
+
+- Use SCSS modules (`.module.scss`) for component styling
+- Import mixins from `@/styles/functions` and `@/styles/animation`
+- Always use `px()` function for responsive sizing: `px(48)`
+- Use container mixins: `container()`, `container-large()`, etc.
+
+#### Responsive Design
+
+- Breakpoints:
+  - Phone: `max-width: 480px` → `@include phone`
+  - Tablet: `481px - 1100px` → `@include tablet`
+  - Desktop: `> 1100px` (default)
+- When styling is the same for tablet & phone, use both mixins:
+  ```scss
+  @include tablet {
+    flex-direction: column;
+  }
+  @include phone {
+    flex-direction: column;
+  }
+  ```
+- If styling differs, specify each breakpoint separately
+- If only needed for one breakpoint, use only that mixin
+
+#### Typography
+
+- Use typography mixins: `display-54`, `headline-36`, `title-20`, `caption-16`, etc.
+- Typography scale:
+  - Display (700): 54, 48, 42
+  - Headline (600): 36, 28, 24
+  - Title (600): 24, 20, 16, 14, 12, 10
+  - Caption (400): 20, 16, 14, 12, 10
+
+#### Colors
+
+- Use color variables: `colors.$primary`, `colors.$greyscale`, `colors.$black`, `colors.$white`
+- Primary: `#fccb44`
+- Greyscale: `#607d8b`
+- Black: `#000000`
+- White: `#ffffff`
+
+#### Spacing
+
+- Common spacing: 12px, 16px, 20px, 24px, 32px, 40px, 48px, 60px, 80px
+- Section padding-top: 80px (consistent across features)
+- Use `px()` function for all spacing values
+
+### Animation Patterns
+
+#### Reveal Animations
+
+- Use `useRevealAnimation` hook from `@/utilities/useRevealAnimation`
+- Apply `data-reveal-image` for image reveal (polygon clip-path)
+- Apply `data-reveal-text` for text reveal (SplitText)
+- Use global mixins:
+  - `@include animation.reveal-text-wrapper` for text containers
+  - `@include animation.reveal-text-part('words')` or `('lines')` for text parts
+  - `@include animation.reveal-image` for images
+- Text type: 'words' (default) or 'lines' (for investor component)
+
+#### GSAP Animations
+
+- Register plugins: `gsap.registerPlugin(SplitText, ScrollTrigger)`
+- Use ScrollTrigger for scroll-based animations
+- Default reveal animation: `start: 'top 80%'`
+- Always handle hydration: use `isMounted` state and `suppressHydrationWarning` on animated elements
+
+#### Transitions
+
+- Use CSS variables: `var(--transition-default)`
+- Default transition: `0.3s cubic-bezier(0.4, 0, 0.2, 1)`
+- For hover effects: `transition: all var(--transition-default)`
+
+### Component Patterns
+
+#### Features Components
+
+- Located in `src/components/features/`
+- Each feature has its own folder with `index.tsx` and `*.module.scss`
+- Use `useRef` for element references
+- Use `useRevealAnimation` for scroll-triggered animations
+- Apply reveal animations to all text and images by default
+
+#### Layout Components
+
+- Header: `src/components/layouts/header/`
+- Drawer: Full-screen navigation with background images
+- Search Dialog: Modal search with results animation
+
+#### Swiper Carousels
+
+- Import modules: `Autoplay`, `Navigation`, `EffectCoverflow`
+- Import CSS: `'swiper/css'` and module-specific CSS
+- Use responsive `slidesPerView` with breakpoints
+- Common pattern: `slidesPerView: 1.05-3.2` with breakpoints
+
+### Common Patterns
+
+#### Image Handling
+
+- Use Next.js `Image` component with `fill` or explicit dimensions
+- Aspect ratios: 60% (hero), 62% (cards), 65% (news)
+- Object-fit: `cover` for photos, `contain` for logos
+- Always include `alt` text
+
+#### Hover Effects
+
+- Common patterns:
+  - `translateY(-4px)` for lift effect
+  - `scale(1.05-1.15)` for zoom effect
+  - Color transitions for text
+  - Shadow changes for depth
+
+#### State Management
+
+- Use React hooks: `useState`, `useEffect`, `useRef`
+- For animations: use refs to access DOM elements
+- Cleanup animations in `useEffect` return functions
+
+### Code Quality
+
+#### TypeScript
+
+- Define types for props: `type ComponentProps = { ... }`
+- Use proper typing for refs: `useRef<HTMLElement>(null)`
+- Avoid `any` - use proper types or `unknown`
+
+#### Error Handling
+
+- Handle hydration errors with `suppressHydrationWarning`
+- Ensure client-side only code runs after mount
+- Cleanup GSAP animations and event listeners
+
+#### Performance
+
+- Use `will-change` for animated properties
+- Lazy load images when appropriate
+- Use `useMemo` for expensive computations
+- Cleanup refs and event listeners
+
+### Testing
+
+- E2E tests: Playwright in `tests/e2e/`
+- Unit tests: Vitest
+- Run tests: `pnpm test`
+
+### Development Workflow
+
+- Use `pnpm` for package management
+- Dev server: `pnpm dev`
+- Build: `pnpm build`
+- Lint: `pnpm lint`
+
+## CMS Integration Workflow
+
+### Creating a New Page Section (Block)
+
+When adding a new section to a page, follow this 3-step workflow:
+
+#### Step 1: Define CMS Block (`src/collections/blocks/[layout].ts`)
+
+1. **Create Block Definition:**
+
+   ```typescript
+   export const [Name]Block: Block = {
+     slug: 'kebab-case-name',
+     labels: {
+       singular: 'Section Name',
+       plural: 'Section Names',
+     },
+     fields: [
+       // Text fields: always use localized: true for multi-language
+       {
+         name: 'title',
+         type: 'text',
+         localized: true,
+         required: true,
+       },
+       // Media fields: use upload type with relationTo: 'media'
+       {
+         name: 'image',
+         type: 'upload',
+         relationTo: 'media',
+         required: true,
+       },
+       // Arrays: use array type with minRows if needed
+       {
+         name: 'items',
+         type: 'array',
+         minRows: 1,
+         fields: [/* nested fields */],
+       },
+       // Groups: use group type for nested structures
+       {
+         name: 'header',
+         type: 'group',
+         fields: [/* nested fields */],
+       },
+     ],
+   }
+   ```
+
+2. **Export in blocks array:**
+
+   ```typescript
+   export const [layout]Blocks = [
+     // ... existing blocks
+     [Name]Block,
+   ]
+   ```
+
+3. **Register in Pages collection** (`src/collections/Pages.ts`):
+   - Blocks are automatically available if exported in blocks array
+
+#### Step 2: Define TypeScript Types (`src/types/page.ts`)
+
+1. **Create Block Data Type:**
+
+   ```typescript
+   export type [Name]BlockData = BaseBlock & {
+     blockType: '[kebab-case-name]'
+     // Match field names from block definition
+     title?: string | null
+     image?: Media | number | null
+     items?: Array<{
+       // Match array item structure
+       label?: string | null
+     }>
+     header?: {
+       // Match group structure
+       title?: string | null
+     }
+   }
+   ```
+
+2. **Add to PageSection union:**
+   ```typescript
+   export type PageSection =
+     | HeroBlockData
+     | // ... existing blocks
+     | [Name]BlockData
+   ```
+
+#### Step 3: Create Frontend Component (`src/components/features/[name]/index.tsx`)
+
+1. **Component Structure:**
+
+   ```typescript
+   'use client'
+
+   import { useRef } from 'react'
+   import { useRevealAnimation } from '@/utilities/useRevealAnimation'
+   import styles from './[name].module.scss'
+
+   type [Name]Content = {
+     // Define content shape (flattened, resolved)
+     title: string
+     image: string
+     items: Array<{ id: string; label: string }>
+   }
+
+   const DEFAULT_CONTENT: [Name]Content = {
+     // Provide fallback values
+     title: 'Default Title',
+     image: '/fallback-image.jpg',
+     items: [],
+   }
+
+   type Features[Name]Props = {
+     content?: [Name]Content
+   }
+
+   export const Features[Name] = ({ content = DEFAULT_CONTENT }: Features[Name]Props) => {
+     const sectionRef = useRef<HTMLElement>(null)
+
+     useRevealAnimation({
+       trigger: sectionRef,
+       start: 'top 80%',
+       delay: 0,
+       imageDuration: 1.2,
+       textDuration: 0.8,
+       textStagger: 0.05,
+       textType: 'words',
+     })
+
+     return (
+       <section ref={sectionRef} className={styles.[name]}>
+         {/* Component JSX */}
+       </section>
+     )
+   }
+   ```
+
+2. **Export from features index** (`src/components/features/index.ts`):
+   ```typescript
+   export { Features[Name] } from './[name]'
+   ```
+
+#### Step 4: Integrate in Page (`src/app/[locale]/page.tsx` or `about-us/page.tsx`)
+
+1. **Add case in render function:**
+
+   ```typescript
+   case '[kebab-case-name]': {
+     // Transform CMS data to component props
+     const items = section.items?.map((item, index) => ({
+       id: `item-${index}`,
+       label: item.label ?? '',
+     })) ?? []
+
+     return (
+       <Features[Name]
+         key={section.id ?? `[name]-${index}`}
+         content={{
+           title: section.title ?? 'Default Title',
+           image: resolveMediaUrl(section.image) || FALLBACK_IMAGES.[name],
+           items,
+         }}
+       />
+     )
+   }
+   ```
+
+2. **Import component:**
+   ```typescript
+   import { Features[Name] } from '@/components/features'
+   ```
+
+### Creating a New Collection (Dynamic Content)
+
+When content needs to be managed separately from page blocks:
+
+#### Step 1: Define Collection (`src/collections/[Name].ts`)
+
+```typescript
+import type { CollectionConfig } from 'payload'
+import { slugField } from 'payload'
+
+export const [Name]: CollectionConfig = {
+  slug: '[kebab-case-name]',
+  labels: {
+    singular: '[Name]',
+    plural: '[Names]',
+  },
+  admin: {
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'slug', 'updatedAt'],
+    group: '[Group Name]', // Optional: group in admin menu
+  },
+  versions: {
+    drafts: true, // Enable drafts if needed
+  },
+  defaultSort: '-createdAt', // or 'order' if using order field
+  access: {
+    read: () => true, // Public read access
+  },
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      required: true,
+    },
+    slugField(), // Auto-generate slug from title
+    // ... other fields
+  ],
+}
+```
+
+#### Step 2: Register Collection (`src/payload.config.ts`)
+
+```typescript
+import { [Name] } from './collections/[Name]'
+
+export default buildConfig({
+  collections: [
+    // ... existing collections
+    [Name],
+  ],
+})
+```
+
+#### Step 3: Create Utility Function (`src/utilities/get[Name].ts`)
+
+```typescript
+import type { [Name] } from '@/payload-types'
+import configPromise from '@payload-config'
+import { getPayload } from 'payload'
+
+export async function get[Name](locale?: Locale, depth = 2) {
+  const payload = await getPayload({ config: configPromise })
+
+  const result = await payload.find({
+    collection: '[kebab-case-name]',
+    locale,
+    depth,
+    sort: '-createdAt',
+    where: {
+      _status: {
+        equals: 'published', // Only published items
+      },
+    },
+  })
+
+  return result.docs as [Name][]
+}
+```
+
+#### Step 4: Use in Page Component
+
+```typescript
+// In page component (server component)
+const items = await get[Name](locale)
+
+// Transform to component props
+const transformedItems = items.map((item) => ({
+  id: item.id.toString(),
+  title: item.title ?? '',
+  image: resolveMediaUrl(item.image) || FALLBACK_IMAGES.[name],
+}))
+```
+
+### Field Type Guidelines
+
+#### Text Fields
+
+- Always use `localized: true` for user-facing text
+- Use `type: 'text'` for single-line text
+- Use `type: 'textarea'` for multi-line text
+- Use `type: 'richText'` with Lexical editor for formatted content
+
+#### Media Fields
+
+- Always use `type: 'upload', relationTo: 'media'`
+- Use `required: true` if media is mandatory
+- Resolve in frontend with `resolveMediaUrl(media)`
+
+#### Relationship Fields
+
+- Use `type: 'relationship'` with `relationTo: '[collection-slug]'`
+- Use `hasMany: true` for multiple relationships
+- Set `depth: 2` in queries to populate relationships
+
+#### Arrays
+
+- Use `type: 'array'` with `minRows` if minimum required
+- Define nested `fields` array for array item structure
+- Always provide `id` field in transformed data for React keys
+
+#### Groups
+
+- Use `type: 'group'` for nested field structures
+- Access in frontend as `section.groupName?.fieldName`
+
+### Data Transformation Patterns
+
+#### Media Resolution
+
+```typescript
+const image = resolveMediaUrl(section.image) || FALLBACK_IMAGES.[name]
+```
+
+#### Localized Text
+
+```typescript
+const title = section.title ?? 'Default Title'
+// Payload handles localization automatically based on locale
+```
+
+#### Array Transformation
+
+```typescript
+const items =
+  section.items?.map((item, index) => ({
+    id: item.id ?? `item-${index}`,
+    label: item.label ?? '',
+  })) ?? []
+```
+
+#### Relationship Resolution
+
+```typescript
+// For single relationship
+const category =
+  typeof section.category === 'object' && section.category !== null
+    ? (section.category.title ?? '')
+    : ''
+
+// For multiple relationships
+const categories = Array.isArray(section.categories)
+  ? section.categories
+      .map((cat) => {
+        if (typeof cat === 'object' && cat !== null && 'title' in cat) {
+          const title = cat.title
+          if (typeof title === 'string') return title
+          if (typeof title === 'object' && title !== null) {
+            const localizedTitle = title as Record<string, unknown>
+            return (
+              (localizedTitle[locale] as string | undefined) ??
+              (localizedTitle.en as string | undefined) ??
+              ''
+            )
+          }
+        }
+        return null
+      })
+      .filter((cat): cat is string => Boolean(cat))
+  : []
+```
+
+#### URL/Href Localization
+
+```typescript
+const href = localizedHref(locale, section.href) || '#'
+```
+
+### Seeding Data Pattern
+
+**Structure:** Seed data is organized in separate files per feature/funcionality to keep the main seed file maintainable.
+
+**Folder Structure:**
+
+```
+src/admin/endpoints/seed/
+├── index.ts                    # Main seed orchestrator
+├── data/                       # Seed data files (separated by feature)
+│   ├── newsCategories.ts      # News categories seed data
+│   ├── newsArticles.ts        # News articles seed data
+│   ├── brands.ts              # Brands seed data
+│   ├── homeSections.ts        # Home page sections seed data
+│   └── aboutSections.ts       # About page sections seed data
+├── image-1.ts                 # Media metadata (static)
+├── image-2.ts                 # Media metadata (static)
+└── image-hero-1.ts            # Media metadata (static)
+```
+
+#### Creating Seed Data Files
+
+**1. Collection Seed Data** (e.g., `newsCategories.ts`):
+
+```typescript
+export const newsCategoriesSeed = [
+  {
+    title: {
+      en: 'Category Name',
+      'zh-TW': '繁體中文名稱',
+    },
+    slug: 'category-slug',
+  },
+  // ... more categories
+]
+```
+
+**2. Dynamic Seed Data with Helper Function** (e.g., `newsArticles.ts`):
+
+```typescript
+export const defaultContent = {
+  // Shared content structure
+  root: {
+    /* ... */
+  },
+}
+
+export const getNewsArticlesSeed = (
+  categoryIds: { theme1: number; theme2: number; theme3: number },
+  imageIds: { image1: number; image2: number; image3: number },
+) => [
+  {
+    title: {
+      en: 'Article Title',
+      'zh-TW': '繁體中文標題',
+    },
+    slug: 'article-slug',
+    excerpt: {
+      en: 'Excerpt text',
+      'zh-TW': '繁體中文摘要',
+    },
+    categories: [categoryIds.theme1],
+    image: imageIds.image1,
+    content: defaultContent,
+  },
+  // ... more articles
+]
+```
+
+**3. Page Sections Seed Data** (e.g., `homeSections.ts`):
+
+```typescript
+export const getHomeSectionsSeed = (imageIds: {
+  image1: number
+  image2: number
+  image3: number
+  hero: number
+}) => [
+  {
+    blockType: 'hero',
+    kicker: {
+      en: 'KICKER',
+      'zh-TW': '繁體中文',
+    } as any,
+    heading: {
+      en: 'Heading',
+      'zh-TW': '繁體中文標題',
+    } as any,
+    // ... other fields
+  },
+  // ... more sections
+]
+```
+
+#### Using Seed Data in `index.ts`
+
+**1. Import seed data:**
+
+```typescript
+import { newsCategoriesSeed } from './data/newsCategories'
+import { getNewsArticlesSeed } from './data/newsArticles'
+import { getBrandsSeed } from './data/brands'
+import { getHomeSectionsSeed } from './data/homeSections'
+import { getAboutSectionsSeed } from './data/aboutSections'
+```
+
+**2. Add collection to clear list:**
+
+```typescript
+const collections: CollectionSlug[] = [
+  'media',
+  'news-articles',
+  'news-categories',
+  'brands',
+  'pages',
+]
+```
+
+**3. Create items with locale handling:**
+
+```typescript
+// Create news categories
+const createdCategories = await Promise.all(
+  newsCategoriesSeed.map(async (category) => {
+    // Create with default locale (en) first
+    const doc = await payload.create({
+      collection: 'news-categories',
+      data: {
+        title:
+          typeof category.title === 'object' && category.title !== null && 'en' in category.title
+            ? category.title.en
+            : '',
+        slug: category.slug,
+      } as any,
+      locale: 'en',
+      overrideAccess: true,
+    })
+
+    // Update with zh-TW locale
+    await payload.update({
+      collection: 'news-categories',
+      id: doc.id,
+      data: {
+        title:
+          typeof category.title === 'object' && category.title !== null && 'zh-TW' in category.title
+            ? category.title['zh-TW']
+            : '',
+      } as any,
+      locale: 'zh-TW',
+      overrideAccess: true,
+    })
+
+    return doc
+  }),
+)
+
+// Store IDs for relationships
+const categoryTheme1 = createdCategories[0]
+const categoryTheme2 = createdCategories[1]
+```
+
+**4. Use helper functions with IDs:**
+
+```typescript
+// After creating media files
+const image1Doc = await payload.create({ collection: 'media' /* ... */ })
+const image2Doc = await payload.create({ collection: 'media' /* ... */ })
+const imageHeroDoc = await payload.create({ collection: 'media' /* ... */ })
+
+// Use helper functions
+const newsArticles = getNewsArticlesSeed(
+  {
+    theme1: categoryTheme1.id,
+    theme2: categoryTheme2.id,
+    theme3: categoryTheme3.id,
+  },
+  {
+    image1: image1Doc.id,
+    image2: image2Doc.id,
+    image3: image3Doc.id,
+  },
+)
+
+const homeSections = getHomeSectionsSeed({
+  image1: image1Doc.id,
+  image2: image2Doc.id,
+  image3: image3Doc.id,
+  hero: imageHeroDoc.id,
+})
+```
+
+#### Common Patterns
+
+**Media Seed Files** (static metadata):
+
+```typescript
+// src/admin/endpoints/seed/image-1.ts
+import type { Media } from '@/payload-types'
+
+export const image1: Omit<Media, 'createdAt' | 'id' | 'updatedAt'> = {
+  title: {
+    en: 'Image Title',
+    'zh-TW': '繁體中文標題',
+  } as any,
+  alt: {
+    en: 'Alt text',
+    'zh-TW': '繁體中文替代文字',
+  } as any,
+}
+```
+
+**Localization Handling:**
+
+- Always use object format with `en` and `zh-TW` keys for localized fields
+- Create with default locale (`en`) first
+- Update with other locales using `payload.update()`
+- Use `as any` for seed data to bypass strict typing
+
+**Relationships:**
+
+- Create parent collections first (categories, media)
+- Store created document IDs
+- Pass IDs to helper functions for relationships
+- Use `Promise.all()` for parallel creation
+
+#### Common Errors & Fixes
+
+**1. Validation Error: Missing Required Fields**
+
+- **Error:** `The following fields are invalid: Sections > Block > Field`
+- **Cause:** Block definition fields don't match seed data structure
+- **Fix:**
+  - Check block definition in `src/collections/blocks/[layout].ts`
+  - Ensure seed data matches exact field names and types
+  - Verify all required fields are present
+
+**2. Type Error: Cannot find name 'image1Doc'**
+
+- **Error:** Variable used before creation
+- **Cause:** Helper function called before media documents are created
+- **Fix:** Create all media files first, then use IDs in helper functions
+
+**3. Duplicate Key Error**
+
+- **Error:** Unique constraint violation on slug
+- **Cause:** Seeding multiple times without clearing
+- **Fix:** Ensure collections are cleared before seeding (check clear order)
+
+**4. Relationship Error: Invalid ID**
+
+- **Error:** Relationship field contains invalid ID
+- **Cause:** Using wrong ID or ID from wrong collection
+- **Fix:**
+  - Verify ID matches the collection type
+  - Check ID was stored correctly after creation
+  - Ensure depth is set in queries (default: 2)
+
+**5. Localization Error: Missing Locale Data**
+
+- **Error:** Field is required but missing for locale
+- **Cause:** Only creating in one locale
+- **Fix:**
+  - Always create with default locale first
+  - Update with other locales after creation
+  - Check `localized: true` in field definitions
+
+### Type Generation
+
+After creating/updating blocks or collections:
+
+```bash
+pnpm generate:types
+```
+
+This regenerates `src/payload-types.ts` with all Payload types.
+
+### Common Patterns
+
+#### Filtering by Category/Relationship
+
+```typescript
+// In component (client-side)
+const [activeFilter, setActiveFilter] = useState<string | null>(null)
+
+const filteredItems = useMemo(() => {
+  if (!activeFilter) return allItems
+  return allItems.filter((item) => item.categories.includes(activeFilter))
+}, [allItems, activeFilter])
+```
+
+#### Dynamic Hero from First Item
+
+```typescript
+const firstItem = content.items[0]
+const initialHero = firstItem
+  ? {
+      image: firstItem.image,
+      caption: firstItem.title,
+    }
+  : { image: '/fallback.jpg', caption: 'Default' }
+
+const [activeHero, setActiveHero] = useState(initialHero)
+```
+
+#### Marquee/Running Text
+
+- Use CSS animation with duplicated content
+- Duplicate content 2x in DOM for seamless loop
+- Use `translateX(-50%)` animation for infinite scroll
+
+## Important Notes
+
+- Always check existing patterns before creating new ones
+- Reuse utilities and mixins - don't duplicate code
+- Follow the established design system patterns
+- Keep components modular and reusable
+- Maintain consistency with existing codebase style
+- **Always run `pnpm generate:types` after modifying CMS schema**
+- **Use `localized: true` for all user-facing text fields**
+- **Resolve media with `resolveMediaUrl()` utility**
+- **Provide DEFAULT_CONTENT fallback in all feature components**
+- **Use `suppressHydrationWarning` on animated text elements**

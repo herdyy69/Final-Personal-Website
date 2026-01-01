@@ -1,0 +1,58 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.buildsHeader {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(120) 0 px(60);
+
+  @include tablet {
+    padding: px(80) 0 px(48);
+  }
+
+  @include phone {
+    padding: px(60) 0 px(40);
+  }
+}
+
+.headerContainer {
+  @include container-large();
+  display: flex;
+  flex-direction: column;
+  gap: px(12);
+
+  @include phone {
+    gap: px(8);
+  }
+}
+
+.headline {
+  @include sans-display-64();
+  color: colors.$black;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+
+  @include tablet {
+    @include sans-display-48();
+  }
+
+  @include phone {
+    @include sans-display-36();
+  }
+}
+
+.subtext {
+  @include mono-16();
+  color: colors.$charcoal;
+  opacity: 0.6;
+  letter-spacing: 0.02em;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}

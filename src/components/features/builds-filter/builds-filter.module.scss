@@ -1,0 +1,129 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+@use '@/styles/fonts' as fonts;
+
+.buildsFilter {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(32) 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+  @include tablet {
+    padding: px(28) 0;
+  }
+
+  @include phone {
+    padding: px(20) 0;
+  }
+}
+
+.filterContainer {
+  @include container-large();
+}
+
+.filterCommand {
+  display: flex;
+  align-items: center;
+  gap: px(16);
+  flex-wrap: wrap;
+
+  @include phone {
+    gap: px(12);
+  }
+}
+
+.prompt {
+  @include mono-14();
+  color: colors.$charcoal;
+  font-family: fonts.$mono;
+  letter-spacing: 0.02em;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.filterOptions {
+  display: flex;
+  align-items: center;
+  gap: px(12);
+  flex-wrap: wrap;
+
+  @include phone {
+    gap: px(8);
+  }
+}
+
+.filterOption {
+  @include mono-14();
+  color: colors.$charcoal;
+  background: none;
+  border: none;
+  padding: px(4) px(8);
+  cursor: pointer;
+  font-family: fonts.$mono;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-fast);
+
+  @include tablet {
+    @include mono-12();
+    padding: px(2) px(6);
+  }
+
+  @include phone {
+    @include mono-11();
+    padding: px(2) px(6);
+  }
+
+  &:hover {
+    color: colors.$black;
+    opacity: 0.8;
+  }
+
+  &.filterActive {
+    color: colors.$black;
+    font-weight: 600;
+    position: relative;
+
+    &::before {
+      content: '_';
+      position: absolute;
+      bottom: px(-2);
+      left: 0;
+      right: 0;
+      text-align: center;
+      animation: blink 1s infinite;
+    }
+  }
+}
+
+.cursor {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  animation: blink 1s infinite;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}

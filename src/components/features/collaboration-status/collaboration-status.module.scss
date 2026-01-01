@@ -1,0 +1,190 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+@use '@/styles/fonts' as fonts;
+
+.collaborationStatus {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(60) 0 px(60) px(0);
+  border-top: 2px solid colors.$black;
+
+  @include tablet {
+    padding: px(48) 0 px(48) px(0);
+  }
+
+  @include phone {
+    padding: px(40) 0 px(40) px(0);
+  }
+}
+
+.statusContainer {
+  @include container-large();
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: px(60);
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: px(32);
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+    gap: px(24);
+  }
+}
+
+.statusBlock {
+  display: flex;
+  flex-direction: column;
+  gap: px(16);
+
+  @include phone {
+    gap: px(12);
+  }
+}
+
+.statusHeader {
+  display: flex;
+  align-items: center;
+  gap: px(12);
+  flex-wrap: wrap;
+
+  @include phone {
+    gap: px(8);
+  }
+}
+
+.statusLabel {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.statusValue {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.statusDot {
+  width: px(10);
+  height: px(10);
+  border-radius: 50%;
+  background-color: #22c55e;
+  box-shadow: 0 0 px(12) rgba(34, 197, 94, 0.6);
+  animation: pulse 2s infinite;
+
+  @include phone {
+    width: px(8);
+    height: px(8);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 px(12) rgba(34, 197, 94, 0.6);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 px(16) rgba(34, 197, 94, 0.8);
+  }
+}
+
+.statusDescription {
+  @include mono-14();
+  color: colors.$charcoal;
+  font-family: fonts.$mono;
+  line-height: 1.6;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.nextMonth {
+  color: colors.$black;
+  font-weight: 600;
+}
+
+.directChannels {
+  width: 100%;
+}
+
+.codeBlock {
+  width: 100%;
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.codeContent {
+  @include mono-14();
+  color: #e5e5e5;
+  font-family: fonts.$mono;
+  margin: 0;
+  padding: px(24) px(32);
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.8;
+
+  code {
+    font-family: inherit;
+    color: inherit;
+    display: block;
+  }
+
+  .codeLine {
+    display: block;
+  }
+
+  .codeLineLink {
+    display: block;
+    color: #22c55e;
+    text-decoration: none;
+    transition: opacity var(--transition-fast);
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+
+  @include tablet {
+    @include mono-12();
+    padding: px(20) px(24);
+  }
+
+  @include phone {
+    @include mono-11();
+    padding: px(16) px(20);
+    line-height: 1.6;
+  }
+}

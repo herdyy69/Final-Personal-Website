@@ -1,0 +1,73 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.projectChallenge {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(80) 0;
+  padding-bottom: px(0);
+
+  @include tablet {
+    padding: px(60) 0;
+    padding-bottom: px(0);
+  }
+
+  @include phone {
+    padding: px(48) 0;
+    padding-bottom: px(0);
+  }
+}
+
+.challengeContainer {
+  @include container-large();
+  display: flex;
+  flex-direction: column;
+  gap: px(24);
+  max-width: px(800);
+
+  @include tablet {
+    gap: px(20);
+  }
+
+  @include phone {
+    gap: px(16);
+  }
+}
+
+.sectionTitle {
+  @include mono-16();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}
+
+.contentWrapper {
+  padding-left: px(20);
+
+  @include phone {
+    padding-left: px(12);
+  }
+}
+
+.contentText {
+  @include sans-body-18();
+  color: colors.$charcoal;
+  line-height: 1.8;
+
+  @include tablet {
+    @include sans-body-16();
+  }
+
+  @include phone {
+    @include sans-body-16();
+  }
+}

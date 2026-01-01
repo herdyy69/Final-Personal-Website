@@ -1,0 +1,71 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.statsStrip {
+  width: 100%;
+  background-color: colors.$white;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: px(60) 0;
+
+  @include tablet {
+    padding: px(48) 0;
+  }
+
+  @include phone {
+    padding: px(32) 0;
+  }
+}
+
+.statsContainer {
+  @include container-large();
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: px(80);
+
+  @include tablet {
+    gap: px(60);
+    flex-wrap: wrap;
+  }
+
+  @include phone {
+    gap: px(40);
+    flex-direction: column;
+  }
+}
+
+.statItem {
+  display: flex;
+  align-items: baseline;
+  gap: px(8);
+  white-space: nowrap;
+
+  @include phone {
+    justify-content: center;
+  }
+}
+
+.statValue {
+  @include mono-20();
+  color: colors.$black;
+  font-weight: 600;
+}
+
+.statLabel {
+  @include mono-14();
+  color: colors.$charcoal;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.divider {
+  color: colors.$black;
+  opacity: 0.2;
+  flex-shrink: 0;
+}
+
+.drawLine {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}

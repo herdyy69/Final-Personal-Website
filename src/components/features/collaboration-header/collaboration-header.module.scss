@@ -1,0 +1,105 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.collaborationHeader {
+  width: 100%;
+  background-color: colors.$white;
+  padding: px(120) 0 px(0);
+
+  @include tablet {
+    padding: px(80) 0 px(0);
+  }
+
+  @include phone {
+    padding: px(60) 0 px(0);
+  }
+}
+
+.headerContainer {
+  @include container-large();
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: px(60);
+  align-items: center;
+
+  @include tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: px(48);
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+    gap: px(32);
+  }
+}
+
+.headerContent {
+  display: flex;
+  flex-direction: column;
+  gap: px(12);
+
+  @include phone {
+    gap: px(8);
+  }
+}
+
+.headline {
+  @include sans-display-64();
+  color: colors.$black;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+
+  @include tablet {
+    @include sans-display-48();
+  }
+
+  @include phone {
+    @include sans-display-36();
+  }
+}
+
+.subtext {
+  @include mono-16();
+  color: colors.$charcoal;
+  opacity: 0.6;
+  letter-spacing: 0.02em;
+
+  @include tablet {
+    @include mono-14();
+  }
+
+  @include phone {
+    @include mono-12();
+  }
+}
+
+.visualGraphic {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  @include tablet {
+    justify-content: center;
+  }
+
+  @include phone {
+    justify-content: center;
+  }
+}
+
+.nodesSvg {
+  width: 100%;
+  max-width: px(300);
+  height: auto;
+  color: colors.$black;
+  opacity: 0.15;
+
+  @include tablet {
+    max-width: px(250);
+  }
+
+  @include phone {
+    max-width: px(200);
+  }
+}

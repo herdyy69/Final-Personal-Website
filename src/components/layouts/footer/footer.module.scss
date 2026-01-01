@@ -1,0 +1,256 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.footer {
+  background-color: #111111;
+  color: colors.$white;
+  margin-top: px(2);
+}
+
+.footerContainer {
+  @include container-large();
+  padding-top: px(120);
+  padding-bottom: px(80);
+
+  @include tablet {
+    padding-top: px(80);
+    padding-bottom: px(60);
+  }
+
+  @include phone {
+    padding-top: px(60);
+    padding-bottom: px(40);
+  }
+}
+
+.footerTop {
+  display: flex;
+  flex-direction: column;
+  gap: px(48);
+  margin-bottom: px(120);
+
+  @include tablet {
+    gap: px(40);
+    margin-bottom: px(80);
+  }
+
+  @include phone {
+    gap: px(32);
+    margin-bottom: px(60);
+  }
+}
+
+.headline {
+  @include sans-display-64();
+  color: colors.$white;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  @include tablet {
+    @include sans-display-48();
+  }
+
+  @include phone {
+    @include sans-display-36();
+  }
+}
+
+.ctaButton {
+  @include mono-16();
+  color: colors.$white;
+  border: 1px solid colors.$white;
+  padding: px(20) px(40);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    background-color: colors.$white;
+    color: #111111;
+  }
+
+  @include tablet {
+    padding: px(18) px(36);
+  }
+
+  @include phone {
+    padding: px(16) px(32);
+    @include mono-14();
+  }
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: px(80);
+
+  @include tablet {
+    gap: px(60);
+  }
+
+  @include phone {
+    grid-template-columns: 1fr;
+    gap: px(40);
+  }
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: px(24);
+
+  @include tablet {
+    gap: px(20);
+  }
+
+  @include phone {
+    gap: px(16);
+  }
+}
+
+.columnTitle {
+  @include mono-14();
+  color: colors.$white;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-bottom: px(8);
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: px(16);
+
+  @include phone {
+    gap: px(12);
+  }
+}
+
+.footerLink {
+  @include sans-body-16();
+  color: colors.$white;
+  transition: opacity var(--transition-fast);
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.socialsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: px(12);
+
+  @include phone {
+    gap: px(10);
+  }
+}
+
+.socialCard {
+  display: flex;
+  align-items: center;
+  gap: px(16);
+  padding: px(16) px(20);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.05);
+    transform: translateX(px(4));
+  }
+
+  @include phone {
+    padding: px(12) px(16);
+    gap: px(12);
+  }
+}
+
+.socialIcon {
+  flex-shrink: 0;
+  width: px(32);
+  height: px(32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
+
+  @include phone {
+    width: px(28);
+    height: px(28);
+  }
+}
+
+.socialDot {
+  @include mono-10();
+  color: #22c55e;
+  line-height: 1;
+  filter: drop-shadow(0 0 px(4) rgba(34, 197, 94, 0.5));
+}
+
+.socialContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: px(4);
+  min-width: 0;
+}
+
+.socialPlatform {
+  @include mono-12();
+  color: colors.$white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+
+.socialUsername {
+  @include mono-11();
+  color: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footerBottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: px(24);
+  padding-bottom: px(24);
+}
+
+.footerBottomContainer {
+  @include container-large();
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include tablet {
+    flex-direction: column;
+    gap: px(8);
+    align-items: flex-start;
+  }
+
+  @include phone {
+    gap: px(6);
+  }
+}
+
+.metadata {
+  @include mono-12();
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.05em;
+
+  @include phone {
+    @include mono-10();
+  }
+}

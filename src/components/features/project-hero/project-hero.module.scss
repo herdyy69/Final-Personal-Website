@@ -1,0 +1,140 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+@use '@/styles/fonts' as fonts;
+
+.projectHero {
+  width: 100%;
+  background-color: colors.$white;
+  position: relative;
+}
+
+.heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: px(700);
+  overflow: hidden;
+  background-color: colors.$charcoal;
+
+  @include tablet {
+    height: px(500);
+  }
+
+  @include phone {
+    height: px(400);
+  }
+}
+
+.heroImage {
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+.heroContent {
+  width: 100%;
+  padding: px(60) 0 px(0);
+  background-color: colors.$white;
+
+  @include tablet {
+    padding: px(48) 0 px(0);
+  }
+
+  @include phone {
+    padding: px(40) 0 px(0);
+  }
+}
+
+.contentContainer {
+  @include container-large();
+  display: flex;
+  flex-direction: column;
+  gap: px(24);
+
+  @include tablet {
+    gap: px(20);
+  }
+
+  @include phone {
+    gap: px(16);
+  }
+}
+
+.projectTitle {
+  @include sans-display-48();
+  color: colors.$black;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+
+  @include tablet {
+    @include sans-display-36();
+  }
+
+  @include phone {
+    @include sans-display-28();
+  }
+}
+
+.technicalData {
+  display: flex;
+  flex-direction: column;
+  gap: px(6);
+
+  @include phone {
+    gap: px(4);
+  }
+}
+
+.dataLine {
+  display: flex;
+  align-items: baseline;
+  gap: px(12);
+  flex-wrap: wrap;
+
+  @include phone {
+    gap: px(8);
+  }
+}
+
+.dataPrefix {
+  @include mono-14();
+  color: colors.$charcoal;
+  opacity: 0.4;
+  font-family: fonts.$mono;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.dataLabel {
+  @include mono-14();
+  color: colors.$charcoal;
+  opacity: 0.7;
+  font-family: fonts.$mono;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}
+
+.dataValue {
+  @include mono-14();
+  color: colors.$black;
+  font-family: fonts.$mono;
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-11();
+  }
+}

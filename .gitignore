@@ -1,0 +1,29 @@
+build
+dist / media
+node_modules
+.DS_Store
+.env
+.env.local
+.env*.local
+.next
+.vercel
+
+# Payload default media upload directory
+public/media/
+
+# GCS credentials - should use environment variables instead
+creds/plabs-service-key.json
+creds/*.json
+
+public/robots.txt
+public/sitemap*.xml
+
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+pnpm-lock.yaml

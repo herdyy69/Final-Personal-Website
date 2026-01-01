@@ -1,0 +1,92 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.techArsenal {
+  width: 100%;
+  background-color: colors.$white;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: px(40) 0;
+  overflow: hidden;
+
+  @include tablet {
+    padding: px(32) 0;
+  }
+
+  @include phone {
+    padding: px(24) 0;
+  }
+}
+
+.marqueeContainer {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.marqueeContent {
+  display: flex;
+  align-items: center;
+  gap: px(32);
+  padding: 0 px(40);
+  white-space: nowrap;
+
+  @include tablet {
+    gap: px(24);
+    padding: 0 px(32);
+  }
+
+  @include phone {
+    gap: px(16);
+    padding: 0 px(24);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.techItem {
+  @include mono-14();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+
+  &:hover {
+    opacity: 1;
+  }
+
+  @include tablet {
+    @include mono-12();
+  }
+
+  @include phone {
+    @include mono-10();
+  }
+}
+
+.separator {
+  margin: 0 px(16);
+  opacity: 0.3;
+
+  @include tablet {
+    margin: 0 px(12);
+  }
+
+  @include phone {
+    margin: 0 px(8);
+  }
+}

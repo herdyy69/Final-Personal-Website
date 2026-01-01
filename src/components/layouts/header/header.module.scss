@@ -1,0 +1,251 @@
+@use '@/styles/functions' as *;
+@use '@/styles/colors' as colors;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: colors.$white;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.headerContainer {
+  @include container-large();
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: px(24);
+  padding-bottom: px(24);
+  gap: px(32);
+
+  @include tablet {
+    padding-top: px(20);
+    padding-bottom: px(20);
+    gap: px(24);
+  }
+
+  @include phone {
+    padding-top: px(16);
+    padding-bottom: px(16);
+    gap: px(16);
+    flex-wrap: wrap;
+  }
+}
+
+.logo {
+  @include mono-16();
+  font-weight: 600;
+  color: colors.$black;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+
+  @include phone {
+    @include mono-14();
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: px(40);
+  flex: 1;
+  justify-content: center;
+
+  @include tablet {
+    gap: px(32);
+  }
+
+  @include phone {
+    position: fixed;
+    top: px(73);
+    left: 0;
+    right: 0;
+    background-color: colors.$white;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    flex-direction: column;
+    align-items: stretch;
+    padding: px(24);
+    gap: px(16);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 0.3s ease,
+      opacity 0.3s ease,
+      padding 0.3s ease;
+    z-index: 99;
+    order: initial;
+    width: 100%;
+
+    &.navOpen {
+      max-height: px(400);
+      opacity: 1;
+      padding: px(24);
+    }
+  }
+}
+
+.navLink {
+  @include mono-14();
+  color: colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  white-space: nowrap;
+  transition: opacity var(--transition-fast);
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: px(-4);
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: colors.$black;
+    transition: width var(--transition-fast);
+  }
+
+  &:hover {
+    opacity: 0.7;
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  @include phone {
+    padding: px(12) 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+    &::after {
+      display: none;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: px(24);
+
+  @include tablet {
+    gap: px(20);
+  }
+
+  @include phone {
+    gap: px(12);
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: px(8);
+
+  @include phone {
+    display: none;
+  }
+}
+
+.statusDot {
+  width: px(8);
+  height: px(8);
+  border-radius: 50%;
+  background-color: colors.$charcoal;
+  opacity: 0.3;
+  flex-shrink: 0;
+}
+
+.statusDotAvailable {
+  background-color: #22c55e;
+  opacity: 1;
+  box-shadow: 0 0 px(8) rgba(34, 197, 94, 0.4);
+}
+
+.statusText {
+  @include mono-12();
+  color: colors.$charcoal;
+  white-space: nowrap;
+
+  @include phone {
+    @include mono-10();
+  }
+}
+
+.collaborationButton {
+  @include mono-12();
+  color: colors.$black;
+  padding: px(8) px(16);
+  border: 1px solid colors.$black;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+
+  &:hover {
+    background-color: colors.$black;
+    color: colors.$white;
+  }
+
+  @include phone {
+    display: none;
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: px(4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: px(8);
+  margin-left: px(8);
+  z-index: 101;
+
+  @include phone {
+    display: flex;
+  }
+
+  span {
+    width: px(20);
+    height: 1px;
+    background-color: colors.$black;
+    transition: all var(--transition-fast);
+    display: block;
+
+    &:nth-child(1) {
+      transform-origin: top left;
+    }
+
+    &:nth-child(2) {
+      opacity: 1;
+    }
+
+    &:nth-child(3) {
+      transform-origin: bottom left;
+    }
+  }
+
+  &[aria-expanded='true'] {
+    span {
+      &:nth-child(1) {
+        transform: rotate(45deg) translate(px(2), px(-2));
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:nth-child(3) {
+        transform: rotate(-45deg) translate(px(2), px(2));
+      }
+    }
+  }
+}
