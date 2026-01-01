@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import React from 'react'
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 import { LanguageProvider } from '@/components/providers/Language'
 import { Header, Footer } from '@/components/layouts'
@@ -32,6 +33,7 @@ export default async function RootLayout({
   params: Promise<{ locale: Locale }>
 }) {
   const { locale } = await params
+  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -41,6 +43,7 @@ export default async function RootLayout({
           {children}
           <Footer />
         </LanguageProvider>
+        {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>
   )
