@@ -40,9 +40,28 @@
   color: colors.$black;
   letter-spacing: 0.05em;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: baseline;
 
   @include phone {
     @include mono-14();
+  }
+}
+
+.logoCursor {
+  display: inline-block;
+  animation: blink 1s infinite;
+  font-weight: 400;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
   }
 }
 

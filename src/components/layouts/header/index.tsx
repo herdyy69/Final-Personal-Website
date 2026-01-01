@@ -124,7 +124,8 @@ export const Header = ({
     <header className={styles.header}>
       <div className={styles.headerContainer}>
         <Link href={getLocalizedHref('/')} className={styles.logo}>
-          {logo}
+          {logo.replace('_', '')}
+          <span className={styles.logoCursor}>_</span>
         </Link>
 
         <nav className={`${styles.nav} ${isMobileMenuOpen ? styles.navOpen : ''}`}>
