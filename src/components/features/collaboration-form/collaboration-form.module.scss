@@ -193,9 +193,14 @@
   align-self: flex-start;
   margin-top: px(8);
 
-  &:hover {
+  &:hover:not(:disabled) {
     background-color: colors.$black;
     color: colors.$white;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   @include tablet {
@@ -207,5 +212,78 @@
     @include mono-12();
     padding: px(12) px(24);
     width: 100%;
+  }
+}
+
+.snackbar {
+  position: fixed;
+  bottom: px(32);
+  left: 50%;
+  transform: translateX(-50%) translateY(px(100));
+  @include mono-14();
+  font-family: fonts.$mono;
+  padding: px(16) px(24);
+  border-radius: px(4);
+  box-shadow: 0 px(8) px(24) rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: slideUpIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  max-width: 90%;
+  text-align: center;
+
+  @include tablet {
+    bottom: px(24);
+    padding: px(14) px(20);
+    @include mono-12();
+  }
+
+  @include phone {
+    bottom: px(20);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) translateY(px(100));
+    width: calc(100% - px(32));
+    max-width: calc(100% - px(32));
+    padding: px(12) px(16);
+    @include mono-11();
+  }
+}
+
+.snackbarSuccess {
+  background-color: #22c55e;
+  color: colors.$white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.snackbarError {
+  background-color: #ef4444;
+  color: colors.$white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.snackbarMessage {
+  display: block;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+@keyframes slideUpIn {
+  0% {
+    transform: translateX(-50%) translateY(px(100));
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpOut {
+  0% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(px(100));
+    opacity: 0;
   }
 }
