@@ -21,23 +21,24 @@ const DEFAULT_MODULES: Module[] = [
     number: '01',
     title: 'VISUAL INTERFACE',
     description:
-      'High-performance company profiles & landing pages. Focus on clean aesthetic and speed.',
-    tags: ['Figma', 'React', 'Responsive'],
+      'Building high-performance company profiles and landing pages with intentional design decisions. Every component optimized for speed, accessibility, and maintainability. Clean code architecture that scales from prototype to production without compromising visual quality or user experience.',
+    tags: ['Figma', 'React', 'Responsive', 'Performance'],
     visualType: 'grid',
   },
   {
     number: '02',
     title: 'SYSTEM LOGIC',
     description:
-      'Complex management tools (PM/ERP) simplified. Transforming raw data into actionable dashboards.',
-    tags: ['Node.js', 'Real-time', 'Scalable'],
+      'Engineering complex management tools (PM/ERP) by transforming raw data into clear, actionable insights. Building robust backend systems that handle real-time operations, complex data relationships, and scalable architectures. Dashboards that reveal patterns without overwhelming users.',
+    tags: ['Node.js', 'Real-time', 'Scalable', 'Architecture'],
     visualType: 'chart',
   },
   {
     number: '03',
     title: 'INTEGRATED AI',
-    description: 'Automating workflows using experimental tech and LLM integration.',
-    tags: ['OpenAI', 'Automation', 'Python'],
+    description:
+      'Implementing AI-powered automation through LLM integration and experimental technology. Creating intelligent workflows that augment human decision-making. Building reliable systems that leverage AI capabilities while maintaining clear control boundaries and predictable outcomes.',
+    tags: ['OpenAI', 'Automation', 'Python', 'LLM'],
     visualType: 'network',
   },
 ]

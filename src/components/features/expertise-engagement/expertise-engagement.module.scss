@@ -47,129 +47,77 @@
   }
 }
 
-.comparisonTable {
-  width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  overflow: hidden;
-}
-
-.tableHeader {
+.principlesGrid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  background-color: rgba(0, 0, 0, 0.02);
+  grid-template-columns: repeat(2, 1fr);
+  gap: px(40);
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    gap: px(32);
+  }
 
   @include phone {
-    display: none;
+    grid-template-columns: 1fr;
+    gap: px(32);
   }
 }
 
-.headerCell {
-  @include mono-12();
-  color: colors.$black;
-  text-transform: uppercase;
-  text-align: center;
-  letter-spacing: 0.1em;
-  font-weight: 600;
-  padding: px(20) px(24);
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
+.principleCard {
+  display: flex;
+  flex-direction: column;
+  gap: px(16);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: px(32);
+  background-color: colors.$white;
+  transition: border-color var(--transition-normal);
 
-  &:last-child {
-    border-right: none;
+  &:hover {
+    border-color: colors.$black;
   }
 
   @include tablet {
-    padding: px(16) px(20);
-    @include mono-11();
-  }
-}
-
-.tableBody {
-  display: flex;
-  flex-direction: column;
-}
-
-.tableRow {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-
-  &:last-child {
-    border-bottom: none;
+    padding: px(28);
+    gap: px(14);
   }
 
   @include phone {
-    display: flex;
-    flex-direction: column;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    padding: px(20) px(16);
+    padding: px(24);
     gap: px(12);
   }
 }
 
-.rowLabel {
-  @include mono-14();
-  color: colors.$charcoal;
-  padding: px(20) px(24);
-  border-right: 1px solid rgba(0, 0, 0, 0.08);
-
-  @include tablet {
-    padding: px(16) px(20);
-    @include mono-12();
-  }
-
-  @include phone {
-    padding: 0;
-    @include mono-12();
-    border-right: none;
-    font-weight: 600;
-    color: colors.$black;
-    margin-bottom: px(4);
-  }
-}
-
-.rowValue {
+.principleTitle {
   @include mono-14();
   color: colors.$black;
-  padding: px(20) px(24);
-  text-align: center;
-  border-right: 1px solid rgba(0, 0, 0, 0.08);
-
-  &:last-child {
-    border-right: none;
-  }
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
 
   @include tablet {
-    padding: px(16) px(20);
     @include mono-12();
   }
 
   @include phone {
-    padding: 0;
-    @include mono-12();
-    border-right: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
-
-.valueLabel {
-  display: none;
-
-  @include phone {
-    display: inline;
     @include mono-11();
-    color: colors.$charcoal;
-    opacity: 0.6;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-right: px(12);
   }
 }
 
-.valueContent {
+.principleDescription {
+  @include mono-14();
+  color: colors.$charcoal;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  margin: 0;
+
+  @include tablet {
+    @include mono-12();
+    line-height: 1.7;
+  }
+
   @include phone {
-    font-weight: 600;
+    @include mono-11();
+    line-height: 1.6;
   }
 }

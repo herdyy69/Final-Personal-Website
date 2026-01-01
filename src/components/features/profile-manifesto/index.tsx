@@ -9,7 +9,7 @@ type ProfileManifestoProps = {
 }
 
 const DEFAULT_QUOTE =
-  'I value persistence over hype. Crafting clean, lasting systems in a fast-moving digital world.'
+  'Building systems with intentional precision. Quality over velocity. Engineering solutions that endure beyond trends.'
 
 export const ProfileManifesto = ({ quote = DEFAULT_QUOTE }: ProfileManifestoProps) => {
   const sectionRef = useRef<HTMLElement>(null)
@@ -27,6 +27,9 @@ export const ProfileManifesto = ({ quote = DEFAULT_QUOTE }: ProfileManifestoProp
   return (
     <section ref={sectionRef} className={styles.profileManifesto}>
       <div className={styles.manifestoContainer}>
+        <div className={styles.manifestoLabel} data-reveal-text>
+          MANIFESTO
+        </div>
         <blockquote className={styles.quote} data-reveal-text>
           {quote}
         </blockquote>

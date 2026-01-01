@@ -4,50 +4,43 @@ import { useRef } from 'react'
 import { useRevealAnimation } from '@/utilities/useRevealAnimation'
 import styles from './expertise-engagement.module.scss'
 
-type Feature = {
-  label: string
-  projectBased: boolean | string
-  retainer: boolean | string
+type Principle = {
+  title: string
+  description: string
 }
 
 type ExpertiseEngagementProps = {
-  features?: Feature[]
+  title?: string
+  principles?: Principle[]
 }
 
-const DEFAULT_FEATURES: Feature[] = [
+const DEFAULT_PRINCIPLES: Principle[] = [
   {
-    label: 'Fixed Timeline',
-    projectBased: '✓',
-    retainer: '✓',
+    title: 'CODE QUALITY',
+    description:
+      'Writing maintainable, well-documented code that future developers can understand. Prioritizing clarity over cleverness, and architecture that supports long-term growth.',
   },
   {
-    label: 'Ongoing Support',
-    projectBased: '—',
-    retainer: '✓',
+    title: 'PERFORMANCE FIRST',
+    description:
+      'Every decision considers impact on speed, scalability, and user experience. Optimizing critical paths, minimizing bundle sizes, and ensuring responsive interactions.',
   },
   {
-    label: 'Agile Iterations',
-    projectBased: '✓',
-    retainer: '✓',
+    title: 'ITERATIVE REFINEMENT',
+    description:
+      'Building incrementally, testing continuously, and refining based on real feedback. No premature optimization, but no shortcuts that compromise quality.',
   },
   {
-    label: 'Priority Queue',
-    projectBased: '—',
-    retainer: '✓',
-  },
-  {
-    label: 'Scalable Pricing',
-    projectBased: '✓',
-    retainer: '✓',
-  },
-  {
-    label: 'Maintenance Included',
-    projectBased: '—',
-    retainer: '✓',
+    title: 'TECHNICAL PRECISION',
+    description:
+      'Attention to detail in architecture, error handling, and edge cases. Systems that handle failure gracefully and provide clear feedback when things go wrong.',
   },
 ]
 
-export const ExpertiseEngagement = ({ features = DEFAULT_FEATURES }: ExpertiseEngagementProps) => {
+export const ExpertiseEngagement = ({
+  title = 'WORKING PRINCIPLES',
+  principles = DEFAULT_PRINCIPLES,
+}: ExpertiseEngagementProps) => {
   const sectionRef = useRef<HTMLElement>(null)
 
   useRevealAnimation({
@@ -64,37 +57,20 @@ export const ExpertiseEngagement = ({ features = DEFAULT_FEATURES }: ExpertiseEn
     <section ref={sectionRef} className={styles.expertiseEngagement}>
       <div className={styles.engagementContainer}>
         <h2 className={styles.sectionTitle} data-reveal-text>
-          ENGAGEMENT MODELS
+          {title}
         </h2>
 
-        <div className={styles.comparisonTable}>
-          <div className={styles.tableHeader}>
-            <div className={styles.headerCell}></div>
-            <div className={styles.headerCell} data-reveal-text>
-              Project-Based
+        <div className={styles.principlesGrid}>
+          {principles.map((principle, index) => (
+            <div key={index} className={styles.principleCard}>
+              <h3 className={styles.principleTitle} data-reveal-text>
+                {principle.title}
+              </h3>
+              <p className={styles.principleDescription} data-reveal-text>
+                {principle.description}
+              </p>
             </div>
-            <div className={styles.headerCell} data-reveal-text>
-              Retainer/Contract
-            </div>
-          </div>
-
-          <div className={styles.tableBody}>
-            {features.map((feature, index) => (
-              <div key={index} className={styles.tableRow}>
-                <div className={styles.rowLabel} data-reveal-text>
-                  {feature.label}
-                </div>
-                <div className={styles.rowValue} data-reveal-text>
-                  <span className={styles.valueLabel}>Project-Based</span>
-                  <span className={styles.valueContent}>{feature.projectBased}</span>
-                </div>
-                <div className={styles.rowValue} data-reveal-text>
-                  <span className={styles.valueLabel}>Retainer</span>
-                  <span className={styles.valueContent}>{feature.retainer}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

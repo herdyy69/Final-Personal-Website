@@ -12,9 +12,10 @@ type OverviewHeroContent = {
 
 const DEFAULT_CONTENT: OverviewHeroContent = {
   headline: 'DIGITAL CRAFTSMANSHIP',
-  subtitle: 'Merging old-school dedication with future-ready tech. Building tailored systems...',
+  subtitle:
+    '// Merging old-school dedication with future-ready tech. Building tailored systems that stand the test of time.',
   description:
-    'Senior Software Engineer specializing in creating elegant, scalable solutions that bridge the gap between timeless engineering principles and cutting-edge technology.',
+    'Senior Software Engineer specializing in elegant, scalable solutions. Bridging timeless engineering principles with cutting-edge technology to create systems that are both robust and forward-thinking.',
 }
 
 export const OverviewHero = ({ content = DEFAULT_CONTENT }: { content?: OverviewHeroContent }) => {

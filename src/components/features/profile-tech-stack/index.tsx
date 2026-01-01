@@ -17,7 +17,7 @@ type ProfileTechStackProps = {
 const DEFAULT_CATEGORIES: TechCategory[] = [
   {
     name: 'Frontend',
-    items: ['React', 'Next.js', 'Flutter', 'GSAP', 'Tailwind'],
+    items: ['React', 'Next.js', 'Flutter', 'WordPress', 'GSAP', 'Tailwind'],
   },
   {
     name: 'Backend & Logic',

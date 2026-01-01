@@ -25,13 +25,13 @@ const DEFAULT_TIMELINE: TimelineEntry[] = [
       'My journey began in 2018, driven by a raw curiosity for the digital underground. I immersed myself in various communities focused on cybersecurity and network logic—a phase that taught me how systems work by understanding how they break.',
   },
   {
-    year: '2019',
+    year: '2020',
     title: 'The Foundation',
     description:
       'In 2020, I channeled that passion into formal education by majoring in Software Engineering. This marked my transition from experimentation to discipline, where I mastered programming fundamentals and navigated the vast landscape of modern frameworks.',
   },
   {
-    year: '2022-Now',
+    year: '2023-Now',
     title: 'The Dedication',
     description:
       'Since 2023, I have evolved into a professional role. My focus has shifted from simply writing code to engineering structured, scalable systems. As a developer and occasional Project Manager, I now balance technical execution with team leadership, while retaining a constant hunger to explore emerging technologies.',

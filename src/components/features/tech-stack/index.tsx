@@ -14,6 +14,7 @@ const DEFAULT_TECH_ITEMS = [
   'Node',
   'AI',
   'TypeScript',
+  'WordPress',
   'PostgreSQL',
   'AWS',
   'Docker',
@@ -53,4 +54,3 @@ export const TechStack = ({ items = DEFAULT_TECH_ITEMS }: TechStackProps) => {
     </section>
   )
 }
-
