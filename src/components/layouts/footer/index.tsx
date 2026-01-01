@@ -84,7 +84,7 @@ const DEFAULT_SOCIALS: SocialLink[] = [
 ]
 
 export const Footer = ({
-  headline = 'Ready to build?',
+  headline = "Let's engineer something timeless",
   ctaLabel = 'START COLLABORATION',
   ctaHref = '/collaboration',
   links = DEFAULT_LINKS,
