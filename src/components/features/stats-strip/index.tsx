@@ -14,7 +14,7 @@ type StatsStripProps = {
 
 const DEFAULT_STATS: Stat[] = [
   { label: 'YEARS DEDICATION', value: '3+' },
-  { label: 'PROJECTS', value: '10+' },
+  { label: 'PROJECTS', value: '40+' },
   { label: 'TECHNOLOGIES', value: '20+' },
 ]
 
@@ -76,7 +76,12 @@ export const StatsStrip = ({ stats = DEFAULT_STATS }: StatsStripProps) => {
               <span className={styles.statLabel}>{stat.label} ]</span>
             </div>
             {index < stats.length - 1 && (
-              <svg className={styles.divider} width="1" height="40" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className={styles.divider}
+                width="1"
+                height="40"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <line
                   x1="0"
                   y1="0"

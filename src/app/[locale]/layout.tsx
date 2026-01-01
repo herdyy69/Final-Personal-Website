@@ -3,12 +3,25 @@ import React from 'react'
 
 import { LanguageProvider } from '@/components/providers/Language'
 import { Header, Footer } from '@/components/layouts'
+import { createMetadata } from '@/utilities/generateMetadata'
 
 import '@/styles/global.scss'
 
-export const metadata: Metadata = {
-  title: 'Herdyansah - Senior Software Engineer',
-  description: 'Senior Software Engineer portfolio and professional website',
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  return createMetadata({
+    title: 'Digital Craftsmanship',
+    description:
+      'Senior Software Engineer specializing in modern web development, system architecture, and AI integration. Building scalable, performant applications with React, Next.js, and cutting-edge technologies.',
+    keywords: ['portfolio', 'software engineer', 'developer portfolio'],
+    path: `/${locale}`,
+    locale,
+    type: 'website',
+  })
 }
 
 export default async function RootLayout({
