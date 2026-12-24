@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:locale(en|zh-TW)/profile", "destination": "/#about", "permanent": true },
+    { "source": "/profile", "destination": "/#about", "permanent": true },
+    { "source": "/:locale(en|zh-TW)", "destination": "/", "permanent": true },
+    { "source": "/:locale(en|zh-TW)/:path*", "destination": "/", "permanent": true },
+    { "source": "/:old(expertise|builds|collaboration)", "destination": "/", "permanent": true },
+    { "source": "/builds/:path*", "destination": "/", "permanent": true }
+  ]
+}
